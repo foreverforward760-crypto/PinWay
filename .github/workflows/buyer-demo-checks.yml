@@ -37,6 +37,9 @@ jobs:
           node-version: "22"
           cache: "npm"
 
+      - name: Add Tailwind v4 Vite integration
+        run: npm install --save-dev @tailwindcss/vite@^4.2.2
+
       - name: Install frontend dependencies
         run: npm ci
 
@@ -86,7 +89,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add package-lock.json server/package-lock.json
+          git add package.json package-lock.json server/package-lock.json
           if ! git diff --cached --quiet; then
             git commit -m "chore: refresh dependency lockfiles"
             git push
