@@ -33,6 +33,14 @@ jobs:
         run: |
           npm audit --json > /tmp/pinway-npm-audit.json || true
           node -e 'const a=require("/tmp/pinway-npm-audit.json"); console.log("Vulnerability totals:", JSON.stringify(a.metadata?.vulnerabilities || {})); for (const [name, item] of Object.entries(a.vulnerabilities || {})) console.log(JSON.stringify({name, severity:item.severity, direct:item.isDirect, range:item.range, fixAvailable:item.fixAvailable, via:item.via.map(v => typeof v === "string" ? v : v.title)}));'
+      - name: Report production dependency advisories
+        run: |
+          npm audit --omit=dev --json > /tmp/pinway-production-audit.json || true
+          node -e 'const a=require("/tmp/pinway-production-audit.json"); console.log("Production dependency vulnerability totals:", JSON.stringify(a.metadata?.vulnerabilities || {})); for (const [name, item] of Object.entries(a.vulnerabilities || {})) console.log(JSON.stringify({name, severity:item.severity, direct:item.isDirect, range:item.range, fixAvailable:item.fixAvailable}));'
+      - name: Preview safe dependency updates
+        run: |
+          npm audit fix --dry-run --json > /tmp/pinway-audit-fix-plan.json || true
+          node -e 'const a=require("/tmp/pinway-audit-fix-plan.json"); console.log("Audit-fix preview:", JSON.stringify({added:a.added, removed:a.removed, changed:a.changed, audit:a.audit?.metadata?.vulnerabilities || a.metadata?.vulnerabilities || null}));'
       - name: Test shared-allocation authorization rules
         run: node --test src/demo/simulationEngine.test.js
       - name: Build frontend
