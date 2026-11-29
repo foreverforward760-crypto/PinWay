@@ -94,11 +94,13 @@ Expected sequence:
 | 1 | Numeric code | Groceries, $25, US | Approved | $75 |
 | 2 | Ring/fob | Pharmacy, $30, US | Approved | $45 |
 | 3 | Mobile | Groceries, $30, US | Declined: daily cap would be exceeded | $45 |
-| 4 | Mobile | Gas, $50, US | Approved | $0 |
-| 5 | Numeric code | Groceries, $1, US | Declined: insufficient balance | $0 |
-| 6 | Ring/fob | Groceries, $1, US after sender freezes allocation | Declined: allocation frozen | $0 |
+| 4 | Mobile | Gas, $25, US | Approved | $20 |
+| 5 | Numeric code | Groceries, $21, US after advancing the demo day | Declined: insufficient balance | $20 |
+| 6 | Ring/fob | Groceries, $1, US after sender freezes allocation | Declined: allocation frozen | $20 |
 
-For a separate credential-revocation demonstration, reset the sample scenario, revoke only the ring/fob, then show that the ring/fob is declined while the numeric and mobile credentials remain usable.
+The daily cap is $80. After step 4, advance the simulation to the next demo day. This resets daily spending to zero but preserves the $20 shared balance, allowing step 5 to isolate the insufficient-balance decline.
+
+For a separate credential-revocation demonstration, reset the sample scenario, revoke only the ring/fob, then show that the ring/fob is declined while the numeric and mobile credentials remain usable. The interface also includes an explicit expiry test control.
 
 For policy demonstrations, also show a disallowed category, a disallowed country, an expired allocation, and a per-transaction amount above the configured cap.
 
@@ -122,8 +124,8 @@ For this simulation, daily usage can reset at a clearly stated demo-local calend
 
 ## 6. Minimum screens
 
-1. **Sender dashboard:** allocation balance, restrictions, credentials, recent events.
-2. **Allocation setup:** amount and policy controls.
+1. **Sender dashboard:** seeded sample allocation balance, restrictions, credentials, and recent events.
+2. **Sender controls:** freeze/unfreeze, close, advance demo day, reset, and force-expiry test. Allocation creation and editable policy configuration are outside this first simulation build.
 3. **Credential panel:** numeric, ring/fob, and mobile entries with status.
 4. **Merchant simulator:** choose credential, enter merchant/purchase details, submit simulated request.
 5. **Result panel:** approved/declined, reason, balance before/after.
