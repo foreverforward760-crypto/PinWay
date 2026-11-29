@@ -23,12 +23,14 @@ The public Git history currently records the following identity variations:
 - June 2026 commits: `Rick Stanfield <rick@maat.dev>`.
 - November 2026 commits: `foreverforward760-crypto <foreverforward760@gmail.com>`.
 
-Please confirm:
+Owner clarification: `Luminark Demo <demo@luminark.ai>` was an automatically assigned Git author identity supplied by the development environment. This is an explanation of the commit label, not proof of who controlled the environment or who created each initial file.
+
+Please confirm or document the remaining details:
 
 | Question | Owner's response |
 |---|---|
-| Who controlled the Luminark Demo account at the time of the initial commit? | [To be completed by owner] |
-| Was that account controlled by you, an AI development environment, a contractor, or another person/entity? | [To be completed by owner] |
+| Which development environment automatically supplied the Luminark Demo identity, if known? | [To be completed if known] |
+| Who controlled the development environment and GitHub repository at the time of the initial commit? | [To be completed by owner] |
 | Who created the initial React/Vite starter repository and its initial assets? | [To be completed by owner] |
 | Have you always controlled the GitHub repository, or were there account transfers or shared access? | [To be completed by owner] |
 | Do all listed Rick Stanfield email addresses belong to you or represent authorized commits? | [To be completed by owner] |
