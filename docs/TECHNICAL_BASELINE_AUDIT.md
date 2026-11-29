@@ -96,7 +96,6 @@ The earlier repository inventory and acquisition plan were also reviewed. This i
 - Frontend lint: not run.
 - Manual browser acceptance: not performed; the walkthrough is documented, but the UI has not been manually exercised in a browser by an independent reviewer.
 - Database migrations: not run.
-- Docker Compose API and web images: built successfully; containers were not started.
 - Frontend and backend SBOMs: not generated.
 - Full historical secret scan: not completed.
 - Full file-by-file source and asset review: not completed.
