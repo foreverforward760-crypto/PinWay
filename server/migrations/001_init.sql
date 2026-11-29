@@ -125,8 +125,8 @@ CREATE INDEX IF NOT EXISTS idx_blocked_user ON blocked_merchants(user_id);
 -- UPDATE pins SET status = 'expired' WHERE expires_at < NOW() AND status = 'active';
 
 -- ─── pin_audit_log ────────────────────────────────────────────
--- Immutable audit trail for every PIN lifecycle event.
--- Required for PCI-PIN compliance and buyer due diligence.
+-- Audit trail table for prototype PIN lifecycle events.
+-- This table alone does not establish PCI PIN compliance or any certification.
 CREATE TABLE IF NOT EXISTS pin_audit_log (
   id          UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   pin_id      UUID REFERENCES pins(id) ON DELETE SET NULL,
