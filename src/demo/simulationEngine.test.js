@@ -93,3 +93,19 @@ test("expiry control makes the allocation decline future requests", () => {
   assert.equal(outcome.result.reason, "Allocation has expired");
   assert.equal(outcome.state.allocation.availableBalance, 100);
 });
+
+test("per-transaction cap is enforced", () => {
+  const state = createDemoState();
+  const outcome = authorizeDemoTransaction(state, request("CRED-DEMO-001", 60.01));
+  assert.equal(outcome.result.reason, "Per-transaction limit exceeded");
+  assert.equal(outcome.state.allocation.availableBalance, 100);
+});
+
+test("insufficient shared balance is checked after daily counter resets", () => {
+  let state = createDemoState();
+  state = authorizeDemoTransaction(state, request("CRED-DEMO-001", 80)).state;
+  state = advanceDemoDay(state);
+  const outcome = authorizeDemoTransaction(state, request("CRED-DEMO-002", 21, "pharmacy"));
+  assert.equal(outcome.result.reason, "Insufficient shared balance");
+  assert.equal(outcome.state.allocation.availableBalance, 20);
+});
