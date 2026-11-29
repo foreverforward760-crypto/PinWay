@@ -103,7 +103,8 @@ test("per-transaction cap is enforced", () => {
 
 test("insufficient shared balance is checked after daily counter resets", () => {
   let state = createDemoState();
-  state = authorizeDemoTransaction(state, request("CRED-DEMO-001", 80)).state;
+  state = authorizeDemoTransaction(state, request("CRED-DEMO-001", 60)).state;
+  state = authorizeDemoTransaction(state, request("CRED-DEMO-002", 20, "pharmacy")).state;
   state = advanceDemoDay(state);
   const outcome = authorizeDemoTransaction(state, request("CRED-DEMO-002", 21, "pharmacy"));
   assert.equal(outcome.result.reason, "Insufficient shared balance");
