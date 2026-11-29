@@ -7,7 +7,7 @@
 ## Repository protection
 
 - `main` is at its original baseline commit `090d8cd7eed1374c9884b3b8a868ccf9a061e2a6`.
-- `acquisition-readiness` contains the preparation work and is 84 commits ahead of `main`, with no commits behind at the time of this status check.
+- `acquisition-readiness` contains the preparation work and is ahead of `main`, with no commits behind at the time of this status check. The exact ahead count can change as this branch is updated.
 - No pull request has been opened and no changes have been merged into `main`.
 
 ## Completed
