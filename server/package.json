@@ -1,7 +1,7 @@
 {
   "name": "pinway-server",
   "version": "1.0.0",
-  "description": "PinWay – Secure PIN-based fund disbursement API",
+  "description": "PinWay prototype API for sender-controlled PIN allocation rules",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
