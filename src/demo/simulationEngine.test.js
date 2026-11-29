@@ -4,6 +4,7 @@ import {
   advanceDemoDay,
   authorizeDemoTransaction,
   createDemoState,
+  expireAllocation,
   setAllocationStatus,
   setCredentialStatus,
 } from "./simulationEngine.js";
@@ -84,4 +85,11 @@ test("merchant category and country restrictions are enforced", () => {
     { ...request("CRED-DEMO-001", 5), country: "CA" }
   );
   assert.equal(countryDenied.result.reason, "Merchant country is not permitted");
+});
+
+test("expiry control makes the allocation decline future requests", () => {
+  const state = expireAllocation(createDemoState());
+  const outcome = authorizeDemoTransaction(state, request("CRED-DEMO-001", 5));
+  assert.equal(outcome.result.reason, "Allocation has expired");
+  assert.equal(outcome.state.allocation.availableBalance, 100);
 });
