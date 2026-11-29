@@ -17,7 +17,7 @@
 - Demonstrated a seeded shared allocation accessed through a 16-digit numeric code, simulated ring/key-fob credential, and simulated mobile credential.
 - Implemented repeatable simulated approval/decline rules for balance, daily and per-transaction limits, merchant category, geography, freeze, expiry, credential revocation, and numeric-code mismatch.
 - Added an 11-test Node test suite for the demo engine.
-- Added buyer demo specification, walkthrough, technical baseline audit, and proposed buyer integration architecture.
+- Added buyer demo specification, walkthrough, technical baseline audit, proposed buyer integration architecture, and a non-confidential acquisition teaser draft.
 - Removed the legacy dashboard's universal-terminal and decorative-QR claims, removed its nonfunctional share-modal SMS action, and labelled automatic rotation/reload settings as configuration-only.
 - Corrected Docker Compose build context and Vite API URL build-time configuration.
 - Integrated Tailwind CSS v4 with its Vite plugin.
@@ -43,7 +43,7 @@ These checks validate installation, tests, build output, and image construction.
 2. Complete a file-by-file review of all backend routes, services, configuration, and remaining frontend controls.
 3. Generate frontend and backend SBOMs and review the complete third-party asset provenance.
 4. Complete a buyer-specific competitive comparison and a concise non-confidential product teaser.
-5. Prepare a confidential due-diligence index and an ownership/provenance evidence package for legal review.
+5. Prepare a confidential due-diligence index and an ownership/provenance evidence package for legal review. The teaser is a draft and should not be distributed until the competitive comparison and manual demo review are complete.
 6. Correct the GitHub repository's public **About** description. I verified that it still says “Patent pending,” which is inaccurate because no PinWay patent application has been filed. The metadata description cannot be edited through the available GitHub actions in this session and requires a manual GitHub settings change. Suggested replacement: “Prototype exploring sender-controlled payment allocations with multiple recipient credentials. No live payment integration; no patent application filed.”
 
 ## Explicitly not completed
