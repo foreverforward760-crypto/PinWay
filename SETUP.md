@@ -1,4 +1,4 @@
-# PinWay — Production Setup Guide
+# PinWay — Prototype Setup Guide
 
 ## What's Included
 
@@ -98,7 +98,7 @@ npm run dev
 
 ---
 
-## Deploying to Production
+## Deploying the Prototype (No Real-Money Use)
 
 ### Recommended: AWS / DigitalOcean / Render
 
@@ -140,7 +140,7 @@ npm run dev
 
 ---
 
-## Security Checklist Before Launch
+## Prototype Deployment Safety Checklist
 
 - [ ] `JWT_SECRET` is at least 64 random characters
 - [ ] `DB_PASSWORD` is strong and unique
@@ -165,7 +165,7 @@ npm run dev
 | PATCH | /api/pins/:id/revoke | Permanently revoke |
 | POST | /api/pins/:id/rotate | Issue new PIN number |
 | GET | /api/transactions | List transactions |
-| POST | /api/transactions/authorize | POS authorization |
+| POST | /api/transactions/authorize | Sender-authenticated prototype authorization check; not a live POS integration |
 | GET | /api/contacts | List contacts |
 | POST | /api/contacts | Add contact |
 
