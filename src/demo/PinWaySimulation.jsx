@@ -3,6 +3,7 @@ import {
   advanceDemoDay,
   authorizeDemoTransaction,
   createDemoState,
+  expireAllocation,
   setAllocationStatus,
   setCredentialStatus,
 } from "./simulationEngine.js";
@@ -110,6 +111,7 @@ export default function PinWaySimulation() {
             <div className="pw-muted" style={{ fontSize: 11 }}>{allocation.name} · {allocation.id}</div>
             <div className="pw-balance">{money(allocation.availableBalance)}</div>
             <div className="pw-meta">Available shared balance of {money(allocation.initialBalance)}</div>
+            <div className="pw-meta" style={{ marginTop: 4 }}>Demo expiry: {new Date(allocation.expiresAt).toLocaleString()}</div>
 
             <div className="pw-statrow">
               <div className="pw-stat">
@@ -140,6 +142,9 @@ export default function PinWaySimulation() {
               </button>
               <button className="pw-btn" onClick={dayAdvance} disabled={allocation.status === "closed"}>
                 Advance demo day
+              </button>
+              <button className="pw-btn" onClick={() => setState(expireAllocation(state))} disabled={allocation.status === "closed"}>
+                Expire allocation (test)
               </button>
               <button className="pw-btn" onClick={reset}>Reset simulation</button>
             </div>
