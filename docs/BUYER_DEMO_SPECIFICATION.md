@@ -100,7 +100,9 @@ Expected sequence:
 
 The daily cap is $80. After step 4, advance the simulation to the next demo day. This resets daily spending to zero but preserves the $20 shared balance, allowing step 5 to isolate the insufficient-balance decline.
 
-For a separate credential-revocation demonstration, reset the sample scenario, revoke only the ring/fob, then show that the ring/fob is declined while the numeric and mobile credentials remain usable. The interface also includes an explicit expiry test control.
+The daily cap is $80. After step 4, advance the simulation to the next demo day. This resets daily spending to zero but preserves the $20 shared balance, allowing step 5 to isolate the insufficient-balance decline.
+
+For a separate credential-revocation demonstration, reset the sample scenario, revoke only the ring/fob, then show that the ring/fob is declined while the numeric and mobile credentials remain usable. The interface also includes an explicit expiry test control. The interface also includes an explicit expiry test control.
 
 For policy demonstrations, also show a disallowed category, a disallowed country, an expired allocation, and a per-transaction amount above the configured cap.
 
