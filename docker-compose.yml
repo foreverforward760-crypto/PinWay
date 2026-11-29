@@ -24,8 +24,8 @@ services:
   # ─── Node.js API Server ─────────────────────────────────────────────────────
   api:
     build:
-      context: ./server
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: server/Dockerfile
     restart: unless-stopped
     env_file: .env
     environment:
@@ -45,14 +45,14 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.client
+      args:
+        VITE_API_URL: ${VITE_API_URL:-/api}
     restart: unless-stopped
     ports:
       - "80:80"
       - "443:443"
     depends_on:
       - api
-    environment:
-      VITE_API_URL: ${VITE_API_URL:-http://localhost:4000/api}
 
 volumes:
   pgdata:
