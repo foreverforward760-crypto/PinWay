@@ -115,6 +115,8 @@ export default function Login() {
           </form>
         </div>
 
+        <p className="text-center text-sm mt-5"><a href="/demo" className="text-emerald-400 hover:text-emerald-300 font-semibold">Explore the interactive buyer demonstration →</a></p>
+
         <p className="text-center text-xs text-slate-600 mt-6">
           Protected by industry-standard encryption &bull; PINs are never stored in plaintext
         </p>
