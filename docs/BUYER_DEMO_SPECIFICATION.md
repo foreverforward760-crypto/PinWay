@@ -27,22 +27,13 @@ Every screen that displays an amount, transaction, or authorization result must 
 
 ### A. Sender creates an allocation
 
-The sender creates an allocation with:
-
-- Name/description (e.g. “Emergency assistance”).
-- Initial amount (default demonstration value: $100.00).
-- Allowed merchant categories.
-- Allowed geography.
-- Per-transaction limit.
-- Daily limit.
-- Expiration date/time.
-- Optional total-use limit.
+The first demonstration loads a seeded $100 sample allocation representing an allocation created by the sender. The current simulation does not include an allocation-creation form or editable policy controls. The sample allocation has a name, permitted merchant categories and geography, per-transaction and daily limits, and an expiry time.
 
 ### B. Sender provisions credentials
 
 The sender attaches multiple credentials to the same allocation:
 
-1. **Numeric code:** a demo-only numeric code shown once in the simulation.
+1. **Numeric code:** a demo-only 16-digit numeric code entered into a simulated merchant keypad. The entered value must match the seeded demo credential.
 2. **Contactless ring/key fob:** a simulated credential identifier and status.
 3. **Mobile credential:** a simulated wallet credential identifier and status.
 
@@ -53,6 +44,7 @@ The demo must show all three credential records pointing to the same allocation 
 The merchant simulator collects:
 
 - Credential type and credential selection.
+- A 16-digit numeric code when the numeric credential is selected; contactless and mobile credentials are selected from the demo credential list.
 - Purchase amount.
 - Merchant name.
 - Merchant category.
@@ -100,9 +92,7 @@ Expected sequence:
 
 The daily cap is $80. After step 4, advance the simulation to the next demo day. This resets daily spending to zero but preserves the $20 shared balance, allowing step 5 to isolate the insufficient-balance decline.
 
-The daily cap is $80. After step 4, advance the simulation to the next demo day. This resets daily spending to zero but preserves the $20 shared balance, allowing step 5 to isolate the insufficient-balance decline.
-
-For a separate credential-revocation demonstration, reset the sample scenario, revoke only the ring/fob, then show that the ring/fob is declined while the numeric and mobile credentials remain usable. The interface also includes an explicit expiry test control. The interface also includes an explicit expiry test control.
+For a separate credential-revocation demonstration, reset the sample scenario, revoke only the ring/fob, then show that the ring/fob is declined while the numeric and mobile credentials remain usable. The interface also includes an explicit expiry test control.
 
 For policy demonstrations, also show a disallowed category, a disallowed country, an expired allocation, and a per-transaction amount above the configured cap.
 
@@ -113,12 +103,13 @@ The simulated authorization engine should apply rules in a consistent, documente
 1. Allocation exists and is open.
 2. Allocation is not frozen or expired.
 3. Credential exists, belongs to the allocation, and is active.
-4. Merchant country is permitted.
-5. Merchant category is permitted.
-6. Purchase amount is positive and within the per-transaction cap.
-7. Purchase amount does not exceed the remaining daily allowance.
-8. Purchase amount does not exceed the shared available balance.
-9. If all checks pass, record approval and subtract the amount once from the shared balance.
+4. If the credential is numeric, the entered code matches that demo credential.
+5. Merchant country is permitted.
+6. Merchant category is permitted.
+7. Purchase amount is positive and within the per-transaction cap.
+8. Purchase amount does not exceed the remaining daily allowance.
+9. Purchase amount does not exceed the shared available balance.
+10. If all checks pass, record approval and subtract the amount once from the shared balance.
 
 A decline records a reason and does not debit the allocation.
 
@@ -142,7 +133,7 @@ Suggested separation:
 - `src/demo/PinWaySimulation.jsx`: demo UI and in-memory state.
 - `src/demo/simulationEngine.js`: pure authorization/policy functions.
 - `src/demo/simulation.css` (only if needed): demo-specific styling.
-- A clearly named `/demo` path in the existing app shell.
+- A clearly named `/demo` path selected in `src/main.jsx` before the authentication provider is mounted.
 
 The simulator should use deterministic sample credential labels and clearly fake IDs. Never use a real payment credential or store the simulated numeric code as if it were a production secret.
 
@@ -161,6 +152,7 @@ The simulator should use deterministic sample credential labels and clearly fake
 The demonstration is ready for buyer review only when:
 
 - One allocation is visibly shared by all three credential types.
+- The numeric credential is entered into a simulated keypad and an incorrect code is declined.
 - Spending through one credential reduces the balance seen by the other credentials.
 - Policy checks produce repeatable approvals and declines.
 - Freeze, unfreeze, individual credential revocation, and allocation closure work.
