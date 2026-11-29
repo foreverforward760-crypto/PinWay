@@ -60,6 +60,7 @@ export function authorizeDemoTransaction(state, request, now = new Date()) {
   else if (new Date(allocation.expiresAt).getTime() <= now.getTime()) reason = "Allocation has expired";
   else if (!credential) reason = "Credential was not recognized";
   else if (credential.status !== "active") reason = "Credential has been revoked";
+  else if (credential.type === "numeric" && request.credentialValue !== credential.identifier) reason = "Numeric PinWay code does not match";
   else if (!Number.isFinite(amountCents) || amountCents <= 0) reason = "Enter a valid purchase amount";
   else if (request.country !== allocation.allowedCountry) reason = "Merchant country is not permitted";
   else if (!allocation.allowedCategories.includes(request.category)) reason = "Merchant category is not permitted";
