@@ -1,0 +1,1 @@
+The repository uses Tailwind CSS v4 through the official Vite plugin. The buyer demo has its own responsive stylesheet; the shared Tailwind pipeline supports the existing authenticated application screens.
