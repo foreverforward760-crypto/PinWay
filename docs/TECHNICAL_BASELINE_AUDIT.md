@@ -48,10 +48,10 @@ The earlier repository inventory and acquisition plan were also reviewed. This i
 
 ### Build and deployment configuration
 
-1. `docker-compose.yml` builds the API with `context: ./server`, while `server/Dockerfile` uses `COPY server/package*.json` and `COPY server/ .`. Those copy paths are written for a repository-root build context, not the `./server` context supplied by Compose. The API image build configuration is therefore inconsistent and is expected to fail under the current Compose configuration unless one side is corrected.
-2. `Dockerfile.client` consumes `VITE_API_URL` as a build argument and bakes it into the frontend bundle. `docker-compose.yml` currently supplies `VITE_API_URL` under the web container's runtime `environment`, not under `build.args`. Runtime environment injection cannot change a Vite value already baked into static assets. A non-local deployment may therefore retain the build-time default API URL unless the build configuration is corrected.
+1. The original API Docker Compose build context did not match the paths used by `server/Dockerfile`. The acquisition-readiness branch now sets the API build context to the repository root and points to `server/Dockerfile`.
+2. The original Compose configuration supplied `VITE_API_URL` as a runtime container variable even though Vite embeds it at build time. The acquisition-readiness branch now supplies it as a build argument and defaults the Docker build to the same-origin `/api` path handled by Nginx.
 3. `server/config/database.js` enables SSL for a `DATABASE_URL` connection unless `PGSSL=false`, but disables SSL for individual `DB_*` settings. Deployment configuration must be explicit about the intended database transport and environment.
-4. `SETUP.md` lists Node 18+ as a prerequisite while the frontend dependency manifest specifies Vite 8. The exact supported Node version should be reconciled against the installed Vite version and lockfile before publishing setup instructions.
+4. `SETUP.md` previously listed Node 18+ even though the frontend uses Vite 8. The acquisition-readiness branch now specifies Node.js 22.12 or newer for the combined local setup.
 5. The root frontend manifest has a lockfile. The backend manifest has no `server/package-lock.json` in the reviewed repository inventory, so backend dependency resolution is not locked reproducibly.
 
 ## Priority remediation
@@ -87,12 +87,12 @@ The earlier repository inventory and acquisition plan were also reviewed. This i
 ## Verification status and limitations
 
 - Static source/configuration inspection: completed for the files listed above.
-- Frontend build: not run.
+- Frontend build: passed in GitHub Actions on 2026-11-29 using Node.js 22.23.5. The build emitted three Lightning CSS warnings because the existing `src/index.css` contains unprocessed `@tailwind` directives; the generated CSS bundle was produced, but utility styling needs separate Tailwind v4 integration verification.
 - Frontend lint: not run.
-- Backend tests: not run.
+- Buyer-demo unit tests: 8 passed in GitHub Actions on 2026-11-29. Existing backend tests: not run.
 - Database migration: not run.
 - Docker image build: not run.
-- Dependency vulnerability scan: not run.
+- Dependency vulnerability scan: `npm ci` reported 12 vulnerabilities in the root frontend dependency tree (1 low, 2 moderate, 9 high). Exact advisory/package attribution is pending a dedicated audit report.
 - Backend SBOM: not generated.
 - Full historical secret scan: not completed.
 - Full file-by-file source and asset review: not completed.
