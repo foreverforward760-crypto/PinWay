@@ -44,7 +44,7 @@ These checks validate installation, tests, build output, and image construction.
 3. Generate frontend and backend SBOMs and review the complete third-party asset provenance.
 4. Complete a buyer-specific competitive comparison and a concise non-confidential product teaser.
 5. Prepare a confidential due-diligence index and an ownership/provenance evidence package for legal review.
-6. Correct the GitHub repository's public **About** description if it still contains the old “Patent pending” statement. The README and acquisition-readiness documents now state that no PinWay patent application has been filed; the repository metadata description is separate and requires a manual GitHub settings edit.
+6. Correct the GitHub repository's public **About** description. I verified that it still says “Patent pending,” which is inaccurate because no PinWay patent application has been filed. The metadata description cannot be edited through the available GitHub actions in this session and requires a manual GitHub settings change. Suggested replacement: “Prototype exploring sender-controlled payment allocations with multiple recipient credentials. No live payment integration; no patent application filed.”
 
 ## Explicitly not completed
 
