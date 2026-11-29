@@ -13,7 +13,8 @@
 - The repository's initial commit is attributed to **“Luminark Demo” / demo@luminark.ai**. The owner has clarified that this identity was **automatically assigned by the development environment**. It should therefore be treated as an environment-generated Git author label, not as evidence by itself of a separate person or organization contributing the work. The first backend commit is attributed to **Rick Stanfield / info.rstanfield@gmail.com** and contains a **Co-Authored-By: Claude Sonnet 4.6** trailer.
 - Later commits are attributed to Rick Stanfield using rick@maat.dev, and to the GitHub owner identity foreverforward760-crypto / foreverforward760@gmail.com. The owner confirms that all three personal email identities in the commit history belong to him.
 - The owner reports that Claude was the only non-owner authorized to have write access to the PinWay work/repository; no other person or organization was authorized for write access. The recorded Claude co-author trailer is consistent with AI-assisted work, but repository access logs and exported development records have not been independently examined to verify the access history or map each change to its authoring process.
-- These confirmations materially clarify the recorded identity and access history. They do not, by themselves, establish legal ownership of every code or asset component, determine copyrightability of AI-generated material, or resolve third-party asset licenses. Those matters still require evidence and, for a transaction, legal review.
+- Owner's explicit clarification (2026-11-28): the complete PinWay concept is his original idea. The development environment supplied the development materials and implementation context; it did not originate the concept. The owner identifies the demo images as the only demo materials that did not originate with him. This distinction should be maintained in all acquisition materials.
+- These confirmations materially clarify the recorded identity, concept-origin account, and access history. They do not, by themselves, establish legal ownership of every code or asset component, determine copyrightability of AI-generated material, or resolve the demo images' source and license. Those matters still require evidence and, for a transaction, legal review.
 - The frontend has a lockfile covering 186 package entries with declared license metadata. The backend has no `server/package-lock.json` in the current tree, so its exact resolved dependency tree and transitive license inventory are not reproducible from this repository snapshot.
 - The current `.gitignore` was strengthened on the acquisition-readiness branch to ignore common environment files and local secret/artifact paths. This only reduces future accidental additions; it does not remove anything from Git history.
 
@@ -31,8 +32,9 @@
 1. Record the owner’s clarification that `Luminark Demo <demo@luminark.ai>` was automatically assigned by the development environment. If available, preserve the name/version of that environment or account record showing the automatic attribution.
 2. Owner confirms that `info.rstanfield@gmail.com`, `rick@maat.dev`, and `foreverforward760@gmail.com` are all his identities. He reports that Claude was the only non-owner authorized for write access; no other person or organization was authorized for write access. Preserve account/access records where available; this remains an owner-provided statement rather than an independently audited access log.
 3. Preserve relevant AI-assisted development records (prompts, outputs, work logs, and source-control history) where available. The Claude co-author trailer is useful evidence of AI-assisted implementation, but it is not a complete record of which code was AI-generated or which product decisions were human-directed.
-4. Confirm whether any human contractors, designers, or other contributors supplied assets or material outside the repository write-access arrangement, and locate written assignments or permissions where applicable.
-5. Inventory the origin and license of the initial Vite/React starter files, logo/favicon, icon artwork, hero image, and any other non-original assets.
+4. Preserve the owner's 2026-11-28 clarification that the full PinWay concept originated with him and that the demo images are the only demo materials he identifies as not his own.
+5. Confirm whether any human contractors, designers, or other contributors supplied assets or material outside the repository write-access arrangement, and locate written assignments or permissions where applicable.
+6. Identify each demo image and verify its original source, creator, license, and transferability. Separately verify any framework starter assets and development-environment materials before buyer diligence.
 
 Do not rewrite, delete, or squash the public Git history merely to make author metadata look cleaner. If a real secret is found, rotate/revoke it first; then decide with counsel whether history rewriting is appropriate.
 
@@ -80,9 +82,13 @@ GitHub documents that its Secret Scanning feature can scan Git history across br
 1. Prepare signed contributor/IP assignments where legally appropriate.
 2. Produce a full SBOM for frontend and backend, including resolved versions and licenses.
 3. Add a backend lockfile after a controlled dependency install and validate that the lockfile matches the declared package manifest.
-4. Review third-party image, logo, icon, and starter-template provenance.
+4. Verify the demo images' source, creator, license, and transferability; separately review any starter-template or third-party assets that are actually present.
 5. Have an IP attorney assess chain of title and AI-assisted contributions.
 
-## 6. Review status
+## 6. Owner's concept-origin and demo-image clarification
+
+The owner states that the entire PinWay concept is his original idea. The development environment was used to create the project's development materials and implementation; it did not supply the underlying concept. The owner identifies the demo images as the only demo materials that did not originate with him. This statement is recorded as owner-provided provenance, not as an independent forensic or legal determination. The specific demo image files and their upstream licenses still need to be identified and documented.
+
+## 7. Review status
 
 This is a limited remote review, not a forensic examination. No full local clone/history scanner, GitHub Secret Scanning alert report, provider credential audit, malware scan, dependency vulnerability scan, or legal chain-of-title review was completed. Findings must remain qualified until those checks are performed.
