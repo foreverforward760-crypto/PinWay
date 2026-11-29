@@ -1,6 +1,6 @@
 const express = require("express");
 const router = express.Router();
-const { v4: uuidv4 } = require("uuid");
+const { randomUUID } = require("crypto");
 const { body, param, validationResult } = require("express-validator");
 const { query } = require("../config/database");
 const { requireAuth } = require("../middleware/auth");
@@ -47,7 +47,7 @@ router.post(
         return res.status(400).json({ error: "At least a phone number or email is required" });
       }
 
-      const id = uuidv4();
+      const id = randomUUID();
       const { rows } = await query(
         `INSERT INTO contacts (id, user_id, name, relation, phone, email, created_at)
          VALUES ($1, $2, $3, $4, $5, $6, NOW())
