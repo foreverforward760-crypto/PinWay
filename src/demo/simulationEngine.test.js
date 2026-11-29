@@ -11,6 +11,7 @@ import {
 
 const request = (credentialId, amount, category = "groceries") => ({
   credentialId,
+  credentialValue: credentialId === "CRED-DEMO-001" ? "4826195074026318" : undefined,
   amount,
   merchant: "Harbor Market",
   category,
@@ -109,4 +110,14 @@ test("insufficient shared balance is checked after daily counter resets", () => 
   const outcome = authorizeDemoTransaction(state, request("CRED-DEMO-002", 21, "pharmacy"));
   assert.equal(outcome.result.reason, "Insufficient shared balance");
   assert.equal(outcome.state.allocation.availableBalance, 20);
+});
+
+test("incorrect numeric code is declined without reducing the shared balance", () => {
+  const state = createDemoState();
+  const outcome = authorizeDemoTransaction(state, {
+    ...request("CRED-DEMO-001", 10),
+    credentialValue: "0000000000000000",
+  });
+  assert.equal(outcome.result.reason, "Numeric PinWay code does not match");
+  assert.equal(outcome.state.allocation.availableBalance, 100);
 });
