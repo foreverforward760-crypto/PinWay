@@ -53,6 +53,10 @@ Run its authorization tests with `node --test src/demo/simulationEngine.test.js`
 - Notifications: Twilio and SendGrid libraries
 - Tests: Jest dependencies are present; test coverage and production security have not been independently established.
 
+## Acquisition evaluation
+
+For a preliminary assessment of the product's buyer fit and competitive context, see [the competitive landscape and buyer rationale](./docs/COMPETITIVE_LANDSCAPE_AND_BUYER_RATIONALE.md), [the proposed buyer integration architecture](./docs/BUYER_INTEGRATION_ARCHITECTURE.md), and [the acquisition-readiness status](./docs/ACQUISITION_READINESS_STATUS.md). These materials describe an early-stage concept and prototype; they do not claim live payment capability, patent rights, or validated market demand.
+
 ## Collaboration
 
 The project may be evaluated for further engineering, security, payment-partner, and regulatory feasibility work. No acquisition valuation or production-readiness claim is made.
