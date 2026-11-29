@@ -94,6 +94,10 @@ Known files requiring asset review:
 
 Do not claim exclusive rights in demo images without documentary support. A buyer can exclude them from the transferred asset package or require replacement before closing. Also preserve the software bill of materials and license notices for all direct and transitive dependencies.
 
+### Asset-audit cross-reference
+
+A static demo-asset provenance review was added at [`docs/DEMO_ASSET_PROVENANCE_AUDIT.md`](./DEMO_ASSET_PROVENANCE_AUDIT.md). It identifies `src/assets/hero.png` as the principal raster-image candidate, notes that it was present in the initial development-environment commit, and records that it was not referenced in the reviewed main component/styles. The active favicon and the unused/unconfirmed icon sprite are separately identified. The PNG itself and the development environment's source/license records have not yet been independently inspected. Do not treat the image-rights question as resolved.
+
 ## 6. Other rights and accounts
 
 List any related names, domains, design files, prototypes, documentation, business entities, repositories, cloud accounts, or vendor accounts that might be included in a transaction.
