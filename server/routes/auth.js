@@ -2,7 +2,7 @@ const express = require("express");
 const router = express.Router();
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
-const { v4: uuidv4 } = require("uuid");
+const { randomUUID } = require("crypto");
 const { body, validationResult } = require("express-validator");
 const { query } = require("../config/database");
 const { requireAuth } = require("../middleware/auth");
@@ -47,7 +47,7 @@ router.post(
       }
 
       const passwordHash = await bcrypt.hash(password, SALT_ROUNDS);
-      const id = uuidv4();
+      const id = randomUUID();
 
       await query(
         `INSERT INTO users (id, email, password_hash, name, role, is_active, created_at)
