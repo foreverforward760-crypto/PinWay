@@ -55,23 +55,6 @@ function Ring({ val = 0, sz = 48, sw = 4, color = "#34d399" }) {
   );
 }
 
-function QR({ data }) {
-  const g = 21, s = 5, cells = [];
-  for (let r = 0; r < g; r++) for (let c = 0; c < g; c++) {
-    const f = (r < 7 && c < 7) || (r < 7 && c >= g - 7) || (r >= g - 7 && c < 7);
-    const inner = f && ((r >= 2 && r <= 4 && c >= 2 && c <= 4) || (r >= 2 && r <= 4 && c >= g - 5 && c <= g - 3) || (r >= g - 5 && r <= g - 3 && c >= 2 && c <= 4));
-    const border = f && (r === 0 || r === 6 || c === 0 || c === 6 || r === g - 1 || r === g - 7 || c === g - 1 || c === g - 7);
-    const h = (data.charCodeAt(r % data.length) * 31 + data.charCodeAt(c % data.length) * 17 + r * 7 + c * 13) % 100;
-    if (f ? (border || inner) : h < 45) cells.push({ r, c });
-  }
-  return (
-    <svg width={g * s + 16} height={g * s + 16} className="mx-auto">
-      <rect width={g * s + 16} height={g * s + 16} rx={6} fill="#fff" />
-      {cells.map((cell, i) => <rect key={i} x={cell.c * s + 8} y={cell.r * s + 8} width={s - 1} height={s - 1} rx={1} fill="#0f172a" />)}
-    </svg>
-  );
-}
-
 function Toggle({ on, onToggle, color = "bg-emerald-600" }) {
   return (
     <button onClick={onToggle} className={"w-11 h-6 rounded-full transition-all relative shrink-0 " + (on ? color : "bg-slate-700")}>
@@ -325,7 +308,7 @@ export default function PinWay() {
           <div className="text-center max-w-xs" onClick={(e) => e.stopPropagation()}>
             <div className="text-5xl mb-3">🚨</div>
             <h2 className="text-2xl font-extrabold text-white mb-2">Emergency Mode</h2>
-            <p className="text-red-300/80 text-sm mb-6">Instantly create a $200 PIN with groceries, gas, pharmacy, ATM. 24h. Auto-rotates hourly.</p>
+            <p className="text-red-300/80 text-sm mb-6">Creates a $200 emergency PIN for groceries, gas, pharmacy, and ATM. Expires after 24 hours. Scheduled hourly rotation is not active in this prototype.</p>
             <button onClick={doSOS} disabled={apiLoading} className="bg-white text-red-950 font-bold px-6 py-3.5 rounded-2xl text-base w-full disabled:opacity-50">
               {apiLoading ? "Generating…" : "Generate Emergency PIN"}
             </button>
@@ -339,10 +322,9 @@ export default function PinWay() {
         <div className="fixed inset-0 z-50 bg-slate-950/90 flex items-center justify-center p-6" onClick={() => setShareOpen(null)}>
           <div className="bg-slate-900 border border-slate-700 rounded-2xl p-6 max-w-xs w-full text-center" onClick={(e) => e.stopPropagation()}>
             <h3 className="text-base font-bold mb-1">Share PIN</h3>
-            <p className="text-[11px] text-slate-500 mb-4">Scan QR or type at any terminal</p>
+            <p className="text-[11px] text-slate-500 mb-4">Use only through a supported PinWay workflow at participating merchants</p>
             {shareOpen.pin ? (
               <>
-                <QR data={shareOpen.pin} />
                 <p className="font-mono text-lg tracking-widest text-white mt-3 font-bold">{fmt(shareOpen.pin)}</p>
               </>
             ) : (
@@ -354,7 +336,6 @@ export default function PinWay() {
                 className="flex-1 bg-emerald-600 text-white py-2.5 rounded-xl text-sm font-bold"
                 onClick={() => { if (shareOpen.pin) navigator.clipboard?.writeText(shareOpen.pin); setShareOpen(null); }}
               >Copy</button>
-              <button className="flex-1 bg-sky-600 text-white py-2.5 rounded-xl text-sm font-bold" onClick={() => setShareOpen(null)}>SMS</button>
             </div>
             <button className="mt-2 text-xs text-slate-600" onClick={() => setShareOpen(null)}>Close</button>
           </div>
@@ -585,8 +566,8 @@ export default function PinWay() {
               <div className="space-y-3">
                 <div className="flex items-center justify-between bg-slate-900/60 rounded-xl px-4 py-3">
                   <div>
-                    <p className="text-sm font-semibold">Auto-rotate PIN</p>
-                    <p className="text-[11px] text-slate-500">Issue new PIN number on a schedule</p>
+                    <p className="text-sm font-semibold">Auto-rotate setting</p>
+                    <p className="text-[11px] text-slate-500">Saved as a preference only; no background scheduler is active</p>
                   </div>
                   <Toggle on={form.rotate} onToggle={() => setForm(f=>({...f,rotate:!f.rotate}))} />
                 </div>
@@ -599,8 +580,8 @@ export default function PinWay() {
                 )}
                 <div className="flex items-center justify-between bg-slate-900/60 rounded-xl px-4 py-3">
                   <div>
-                    <p className="text-sm font-semibold">Auto-reload</p>
-                    <p className="text-[11px] text-slate-500">Replenish when balance hits 20%</p>
+                    <p className="text-sm font-semibold">Auto-reload setting</p>
+                    <p className="text-[11px] text-slate-500">Saved as a preference only; no automatic reload worker is active</p>
                   </div>
                   <Toggle on={form.autoReload} onToggle={() => setForm(f=>({...f,autoReload:!f.autoReload}))} />
                 </div>
