@@ -57,6 +57,14 @@ jobs:
         working-directory: server
         run: npm ci
 
+      - name: Apply non-breaking backend security updates
+        working-directory: server
+        run: npm audit fix
+
+      - name: Reinstall backend from updated lockfile
+        working-directory: server
+        run: npm ci
+
       - name: Report frontend dependency advisories
         run: |
           npm audit --json > /tmp/pinway-frontend-audit.json || true
@@ -89,7 +97,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add package.json package-lock.json server/package-lock.json
+          git add package.json package-lock.json server/package.json server/package-lock.json
           if ! git diff --cached --quiet; then
             git commit -m "chore: refresh dependency lockfiles"
             git push
