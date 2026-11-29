@@ -1,6 +1,6 @@
 const express = require("express");
 const router = express.Router();
-const { v4: uuidv4 } = require("uuid");
+const { randomUUID } = require("crypto");
 const { body, query: queryValidator, validationResult } = require("express-validator");
 const { query, pool } = require("../config/database");
 const { requireAuth } = require("../middleware/auth");
@@ -192,7 +192,7 @@ router.post(
         }
       }
 
-      const txId = uuidv4();
+      const txId = randomUUID();
       await client.query(
         `INSERT INTO transactions
            (id, pin_id, type, amount, merchant_name, merchant_city, mcc_code, country_code, reason, created_at)
