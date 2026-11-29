@@ -49,3 +49,15 @@ The current repository tree retains these assets. The initial commit attribution
 - The complete app was not run. The usage conclusions are based on static inspection of the listed source files only.
 - No legal opinion is provided.
 
+## Follow-up changes on the acquisition-readiness branch
+
+On 2026-11-29, the inherited purple lightning favicon was replaced with a simple PinWay-specific SVG mark authored for this repository. The HTML document title was normalized to “PinWay”; a concise description and theme color were added. These changes remove the known inherited favicon from the active browser tab/icon path.
+
+The following items remain deliberately unresolved rather than being deleted without a complete usage and rights check:
+
+- `src/assets/hero.png`: not referenced in the reviewed `src/App.jsx` or `src/App.css`; repository-wide usage/build verification remains outstanding.
+- `public/icons.svg`: not referenced in the reviewed main component; full project-wide usage verification remains outstanding.
+- `src/assets/react.svg` and `src/assets/vite.svg`: starter assets; remove only after confirming no imports or build references.
+- `src/App.css`: contains starter-template styling; it was not removed because a complete branch-wide import/reference audit has not been established.
+
+The new favicon is an original simple vector mark created for the PinWay prototype. This is a practical cleanup step, not a legal opinion or trademark clearance. No claim is made that the PinWay name or mark is registered or cleared.
