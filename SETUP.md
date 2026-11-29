@@ -73,7 +73,7 @@ This starts PostgreSQL, the API server, and the frontend all at once.
 
 ### 3. Manual setup (without Docker)
 
-**Prerequisites:** Node 18+, PostgreSQL 14+
+**Prerequisites:** Node.js 22.12 or newer, PostgreSQL 14+
 
 ```bash
 # Create the database
