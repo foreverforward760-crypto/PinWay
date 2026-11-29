@@ -1,0 +1,1 @@
+The backend development command uses Node's built-in watch mode rather than nodemon. The supported container runtime is Node 20; local project setup uses Node 22.12 or newer because the frontend toolchain requires it.
