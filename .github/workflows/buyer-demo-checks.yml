@@ -29,6 +29,10 @@ jobs:
           cache: "npm"
       - name: Install frontend dependencies
         run: npm ci
+      - name: Report frontend dependency advisories
+        run: |
+          npm audit --json > /tmp/pinway-npm-audit.json || true
+          node -e 'const a=require("/tmp/pinway-npm-audit.json"); console.log("Vulnerability totals:", JSON.stringify(a.metadata?.vulnerabilities || {})); for (const [name, item] of Object.entries(a.vulnerabilities || {})) console.log(JSON.stringify({name, severity:item.severity, direct:item.isDirect, range:item.range, fixAvailable:item.fixAvailable, via:item.via.map(v => typeof v === "string" ? v : v.title)}));'
       - name: Test shared-allocation authorization rules
         run: node --test src/demo/simulationEngine.test.js
       - name: Build frontend
