@@ -1,6 +1,6 @@
 const express = require("express");
 const router = express.Router();
-const { v4: uuidv4 } = require("uuid");
+const { randomUUID } = require("crypto");
 const { body, param, validationResult } = require("express-validator");
 const { query } = require("../config/database");
 const { requireAuth } = require("../middleware/auth");
@@ -105,7 +105,7 @@ router.post(
       // Generate secure PIN
       const rawPin = generateSecurePin();
       const pinHash = await hashPin(rawPin);
-      const id = uuidv4();
+      const id = randomUUID();
       const expiresAt = new Date(Date.now() + expirationHours * 3600 * 1000);
 
       await query(
