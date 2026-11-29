@@ -87,12 +87,16 @@ The earlier repository inventory and acquisition plan were also reviewed. This i
 
 - Static source/configuration inspection: completed for the files listed above.
 - Frontend build: passed in GitHub Actions on 2026-11-29 using Node.js 22.23.5 after integrating Tailwind CSS v4 through the Vite plugin; the previous unprocessed-`@tailwind` warnings are gone.
-- Buyer-demo unit tests: 10 passed in the completed baseline CI run; the additional numeric-code validation test is being verified in the current CI run.
-- Existing backend Jest tests: passed in GitHub Actions.
+- Buyer-demo unit tests: 11 passed in GitHub Actions on 2026-11-29, including numeric-code mismatch handling.
+- Existing backend Jest tests: passed in GitHub Actions on 2026-11-29.
 - Frontend npm audit: zero known vulnerabilities after applying non-breaking updates.
 - Backend npm audit: zero known vulnerabilities after upgrading bcrypt, removing uuid and nodemon, and refreshing transitive dependencies.
 - Docker Compose image builds for `api` and `web`: passed in GitHub Actions. Images were built, but containers were not started.
 - Backend `package-lock.json`: generated and committed.
+- Frontend lint: not run.
+- Manual browser acceptance: not performed; the walkthrough is documented, but the UI has not been manually exercised in a browser by an independent reviewer.
+- Database migrations: not run.
+- Docker Compose API and web images: built successfully; containers were not started.
 - Frontend and backend SBOMs: not generated.
 - Full historical secret scan: not completed.
 - Full file-by-file source and asset review: not completed.
