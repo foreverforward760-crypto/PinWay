@@ -1,0 +1,87 @@
+# PinWay Git History, Secret-Exposure, and Provenance Review
+
+**Repository:** `foreverforward760-crypto/PinWay`  
+**Reviewed ref:** `main` baseline plus the current `acquisition-readiness` work branch  
+**Scope:** Public Git commit metadata and commit diffs available through GitHub; current repository tree; selected environment, ignore, README, and dependency files.  
+**Review date:** 2026-11-28
+
+## 1. Executive findings
+
+- The repository history returned 16 commits, from the initial repository commit on 2026-03-23 through the 2026-11-26 technical/documentation corrections.
+- A targeted pattern scan of the available commit diffs found no matches for the credential formats checked (AWS access keys, GitHub token formats, private-key PEM headers, Stripe live secret keys, SendGrid key formats, and Twilio Account SID-like strings).
+- This is **not** a complete secret scan and does not prove that no secret was ever committed. The scan is limited to selected patterns in commit patches; it does not replace GitHub Secret Scanning, a full local history scan, or provider-side credential checks.
+- The repository's initial commit is attributed to **“Luminark Demo” / demo@luminark.ai**, not to the current repository owner identity. The first backend commit is attributed to **Rick Stanfield / info.rstanfield@gmail.com** and contains a **Co-Authored-By: Claude Sonnet 4.6** trailer.
+- Later commits are attributed to Rick Stanfield using rick@maat.dev, and to the GitHub owner identity foreverforward760-crypto / foreverforward760@gmail.com.
+- These commit records do not decide who originated the PinWay product concept or who owns copyright. They do create a provenance and chain-of-title question that must be documented before a buyer is asked to acquire exclusive rights.
+- The frontend has a lockfile covering 186 package entries with declared license metadata. The backend has no `server/package-lock.json` in the current tree, so its exact resolved dependency tree and transitive license inventory are not reproducible from this repository snapshot.
+- The current `.gitignore` was strengthened on the acquisition-readiness branch to ignore common environment files and local secret/artifact paths. This only reduces future accidental additions; it does not remove anything from Git history.
+
+## 2. Commit-history attribution requiring reconciliation
+
+| Date | Commit attribution | Recorded detail |
+|---|---|---|
+| 2026-03-23 | Luminark Demo / demo@luminark.ai | Initial repository commit. The initial tree is a React/Vite starter project; the product backend was added later. |
+| 2026-03-27 | Rick Stanfield / info.rstanfield@gmail.com | Added the backend, database, auth, PIN service, and related application files. Commit message includes `Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>`. |
+| 2026-06-21 | Rick Stanfield / rick@maat.dev | Deployment, demo-mode, and documentation changes. |
+| 2026-11-26 | foreverforward760-crypto / foreverforward760@gmail.com | Recent technical corrections and documentation updates. |
+
+### Required owner confirmation and evidence
+
+1. Confirm what the “Luminark Demo” account represents, who controlled it, and why it created the initial repository commit.
+2. Confirm that the email identities shown in the history all belong to or were authorized by the project owner, and explain any account handoffs.
+3. Preserve relevant AI-assisted development records (prompts, outputs, work logs, and source-control history) where available. The Claude co-author trailer is useful evidence of AI-assisted implementation, but it is not a complete record of which code was AI-generated or which product decisions were human-directed.
+4. Identify any human collaborators, contractors, designers, or developers who contributed protectable material, and locate written assignments or permissions where applicable.
+5. Inventory the origin and license of the initial Vite/React starter files, logo/favicon, icon artwork, hero image, and any other non-original assets.
+
+Do not rewrite, delete, or squash the public Git history merely to make author metadata look cleaner. If a real secret is found, rotate/revoke it first; then decide with counsel whether history rewriting is appropriate.
+
+## 3. Targeted secret scan
+
+The available commit list contained 16 commits. Their commit patches were inspected for the following high-confidence patterns:
+
+- AWS access-key identifiers (`AKIA...`).
+- GitHub personal-access-token formats (`ghp_`, `github_pat_`, and related prefixes).
+- PEM private-key block headers.
+- Stripe live secret-key prefix (`sk_live_`).
+- SendGrid API-key format.
+- Twilio Account SID-like values.
+
+**Result:** No matches were found for those patterns in the inspected commit patches.
+
+### What this result does not cover
+
+- Generic passwords, database URLs, arbitrary API tokens, OAuth refresh tokens, or custom provider secrets that do not match the patterns above.
+- Binary assets or secrets embedded in non-text files.
+- Secrets in GitHub issues, pull requests, discussions, deployment logs, releases, or external hosting systems.
+- Credentials that were committed before the accessible history or in branches not included in the returned commit list.
+- Secret-scanning alerts that require repository security permissions.
+
+GitHub documents that its Secret Scanning feature can scan Git history across branches and that access to repository alerts requires appropriate repository permissions. The connected repository interface did not provide access to the repository's secret-scanning alert endpoint during this review. The owner should inspect the repository's **Security** tab and enable secret scanning/push protection if available. See GitHub's documentation: https://docs.github.com/en/code-security/secret-scanning and https://docs.github.com/en/rest/secret-scanning/secret-scanning.
+
+## 4. Environment and ignore-file observations
+
+- Current tree contains `.env.example`, but no tracked `.env` file was present in the inspected tree.
+- The current `.env.example` uses obvious placeholder values for JWT, database, Twilio, and SendGrid configuration. Do not replace these with real credentials in the repository.
+- The current README accurately says there is no issuer, processor, card-network, or POS-network integration.
+- Earlier June 2026 documentation included Stripe Issuing configuration/positioning. Later November commits removed unused Stripe Issuing configuration claims. The inspected evidence does not establish that Stripe Issuing was ever connected or used for live transactions.
+- The current `.gitignore` was expanded on the acquisition-readiness branch to ignore `.env*` while allowing `.env.example`, plus common key files, local secret directories, logs, build output, and coverage output.
+- Ignore rules do not apply retroactively to tracked files and do not erase prior commits.
+
+## 5. Recommended remediation
+
+### Immediate
+1. Owner checks GitHub Security → Secret scanning alerts and push protection settings.
+2. Owner confirms no real credentials were ever used in the example environment file or deployed configuration. If any credential was used and may have entered Git, rotate it at the provider.
+3. Owner clarifies the Luminark Demo account and confirms the authorship/authorization of each historical identity.
+4. Preserve original commit history as evidence.
+
+### Before buyer diligence
+1. Prepare signed contributor/IP assignments where legally appropriate.
+2. Produce a full SBOM for frontend and backend, including resolved versions and licenses.
+3. Add a backend lockfile after a controlled dependency install and validate that the lockfile matches the declared package manifest.
+4. Review third-party image, logo, icon, and starter-template provenance.
+5. Have an IP attorney assess chain of title and AI-assisted contributions.
+
+## 6. Review status
+
+This is a limited remote review, not a forensic examination. No full local clone/history scanner, GitHub Secret Scanning alert report, provider credential audit, malware scan, dependency vulnerability scan, or legal chain-of-title review was completed. Findings must remain qualified until those checks are performed.
