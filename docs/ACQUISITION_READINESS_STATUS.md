@@ -37,12 +37,21 @@ Latest GitHub Actions run on 2026-11-29:
 
 These checks validate installation, tests, build output, and image construction. They do not validate a running deployment, live payment integration, production security, or regulatory compliance.
 
+## Competitive review completed — preliminary
+
+- Added `docs/COMPETITIVE_LANDSCAPE_AND_BUYER_RATIONALE.md`.
+- Compared publicly documented adjacent capabilities from Greenlight, Lithic, and BLIK/Adyen.
+- The review does not claim that PinWay invented spending controls, category restrictions, shared family money management, contactless payments, or numeric-code POS payments.
+- The proposed differentiator is the combination of one sender-controlled shared allocation with multiple recipient credential types, including a numeric redemption path through participating merchant infrastructure.
+- This combination is a hypothesis, not a proven moat. Public-product review is not exhaustive, and no patentability or freedom-to-operate conclusion is made.
+- The buyer-rationale document explicitly addresses the build-versus-buy objection and identifies the evidence needed to strengthen an acquisition case.
+
 ## Outstanding before buyer outreach
 
 1. Manually run the local `/demo` walkthrough in a browser and verify responsive behavior and each acceptance scenario.
 2. Complete a file-by-file review of all backend routes, services, configuration, and remaining frontend controls.
 3. Generate frontend and backend SBOMs and review the complete third-party asset provenance.
-4. Complete a buyer-specific competitive comparison and a concise non-confidential product teaser.
+4. Refine the non-confidential teaser using the new competitive review, then prepare buyer-specific versions.
 5. Prepare a confidential due-diligence index and an ownership/provenance evidence package for legal review. The teaser is a draft and should not be distributed until the competitive comparison and manual demo review are complete.
 6. Correct the GitHub repository's public **About** description. I verified that it still says “Patent pending,” which is inaccurate because no PinWay patent application has been filed. The metadata description cannot be edited through the available GitHub actions in this session and requires a manual GitHub settings change. Suggested replacement: “Prototype exploring sender-controlled payment allocations with multiple recipient credentials. No live payment integration; no patent application filed.”
 
