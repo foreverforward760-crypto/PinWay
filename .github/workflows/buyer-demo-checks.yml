@@ -8,6 +8,9 @@ on:
       - "src/main.jsx"
       - "package.json"
       - "package-lock.json"
+      - "server/**"
+      - "docker-compose.yml"
+      - "Dockerfile.client"
       - ".github/workflows/buyer-demo-checks.yml"
   pull_request:
     branches: [main]
@@ -16,7 +19,13 @@ on:
       - "src/main.jsx"
       - "package.json"
       - "package-lock.json"
+      - "server/**"
+      - "docker-compose.yml"
+      - "Dockerfile.client"
       - ".github/workflows/buyer-demo-checks.yml"
+
+permissions:
+  contents: write
 
 jobs:
   buyer-demo:
@@ -27,19 +36,58 @@ jobs:
         with:
           node-version: "22"
           cache: "npm"
+
       - name: Install frontend dependencies
         run: npm ci
+
+      - name: Apply non-breaking frontend security updates
+        run: npm audit fix
+
+      - name: Reinstall frontend from updated lockfile
+        run: npm ci
+
+      - name: Generate backend dependency lockfile
+        working-directory: server
+        run: npm install --package-lock-only --ignore-scripts
+
+      - name: Install backend dependencies
+        working-directory: server
+        run: npm ci
+
       - name: Report frontend dependency advisories
         run: |
-          npm audit --json > /tmp/pinway-npm-audit.json || true
-          node -e 'const a=require("/tmp/pinway-npm-audit.json"); console.log("Vulnerability totals:", JSON.stringify(a.metadata?.vulnerabilities || {})); for (const [name, item] of Object.entries(a.vulnerabilities || {})) console.log(JSON.stringify({name, severity:item.severity, direct:item.isDirect, range:item.range, fixAvailable:item.fixAvailable, via:item.via.map(v => typeof v === "string" ? v : v.title)}));'
-      - name: Report production dependency advisories
+          npm audit --json > /tmp/pinway-frontend-audit.json || true
+          node -e 'const a=require("/tmp/pinway-frontend-audit.json"); console.log("Frontend dependency vulnerability totals:", JSON.stringify(a.metadata?.vulnerabilities || {})); for (const [name, item] of Object.entries(a.vulnerabilities || {})) console.log(JSON.stringify({name, severity:item.severity, direct:item.isDirect, range:item.range, fixAvailable:item.fixAvailable}));'
+
+      - name: Report backend dependency advisories
+        working-directory: server
         run: |
-          npm audit --omit=dev --json > /tmp/pinway-production-audit.json || true
-          node -e 'const a=require("/tmp/pinway-production-audit.json"); console.log("Production dependency vulnerability totals:", JSON.stringify(a.metadata?.vulnerabilities || {})); for (const [name, item] of Object.entries(a.vulnerabilities || {})) console.log(JSON.stringify({name, severity:item.severity, direct:item.isDirect, range:item.range, fixAvailable:item.fixAvailable}));'
-      - name: Preview safe dependency updates
-        run: npm audit fix --dry-run || true
+          npm audit --json > /tmp/pinway-backend-audit.json || true
+          node -e 'const a=require("/tmp/pinway-backend-audit.json"); console.log("Backend dependency vulnerability totals:", JSON.stringify(a.metadata?.vulnerabilities || {})); for (const [name, item] of Object.entries(a.vulnerabilities || {})) console.log(JSON.stringify({name, severity:item.severity, direct:item.isDirect, range:item.range, fixAvailable:item.fixAvailable}));'
+
       - name: Test shared-allocation authorization rules
         run: node --test src/demo/simulationEngine.test.js
+
+      - name: Run existing backend unit tests
+        working-directory: server
+        run: npm test -- --runInBand
+
       - name: Build frontend
         run: npm run build
+
+      - name: Build Docker Compose services
+        run: |
+          cp .env.example .env
+          docker compose build api web
+          rm .env
+
+      - name: Commit updated dependency lockfiles
+        if: github.event_name == 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json server/package-lock.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: refresh dependency lockfiles"
+            git push
+          fi
