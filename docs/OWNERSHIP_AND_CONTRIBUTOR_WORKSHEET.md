@@ -25,22 +25,30 @@ The public Git history currently records the following identity variations:
 
 Owner clarification: `Luminark Demo <demo@luminark.ai>` was an automatically assigned Git author identity supplied by the development environment. This is an explanation of the commit label, not proof of who controlled the environment or who created each initial file.
 
-Please confirm or document the remaining details:
+Owner confirmations:
+
+- `Luminark Demo <demo@luminark.ai>` was automatically assigned by the development environment.
+- `info.rstanfield@gmail.com`, `rick@maat.dev`, and `foreverforward760@gmail.com` are all the owner's email identities.
+- The owner reports that Claude was the only non-owner authorized to have write access to the PinWay work/repository. No other person or organization was authorized for write access.
+
+Please document any remaining details and preserve available supporting records:
 
 | Question | Owner's response |
 |---|---|
 | Which development environment automatically supplied the Luminark Demo identity, if known? | [To be completed if known] |
-| Who controlled the development environment and GitHub repository at the time of the initial commit? | [To be completed by owner] |
-| Who created the initial React/Vite starter repository and its initial assets? | [To be completed by owner] |
-| Have you always controlled the GitHub repository, or were there account transfers or shared access? | [To be completed by owner] |
-| Do all listed Rick Stanfield email addresses belong to you or represent authorized commits? | [To be completed by owner] |
-| Did any other person have write access or contribute code, designs, images, text, or product decisions? | [To be completed by owner] |
+| Who controlled the development environment and GitHub repository at the time of the initial commit? | [To be documented if relevant records are available] |
+| Who created the initial React/Vite starter repository and its initial assets? | [To be confirmed; inspect starter and asset provenance] |
+| Have you always controlled the GitHub repository, or were there account transfers? | [To be documented] |
+| Are there access logs or account records that corroborate the reported write-access history? | [To be preserved if available] |
+| Did any person outside the authorized Claude workflow contribute original designs, images, text, or other materials? | [To be confirmed as part of asset/contributor review] |
 
 ## 3. AI-assisted development record
 
 The backend introduction commit contains this trailer:
 
 `Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>`
+
+Owner confirmation: Claude was the only non-owner authorized to have write access to the PinWay work/repository. This records the owner's account of authorization; it is not an independent audit of GitHub permissions, access logs, or the exact origin of every line of code.
 
 The project README currently states that the owner originated the underlying concepts and that AI systems generated implementation code and suggested technical mechanisms. It also identifies NSDT and the Container Rule as AI-introduced supporting implementation mechanisms in other framework contexts.
 
