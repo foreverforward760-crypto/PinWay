@@ -40,11 +40,12 @@ These checks validate installation, tests, build output, and image construction.
 ## Competitive review completed — preliminary
 
 - Added `docs/COMPETITIVE_LANDSCAPE_AND_BUYER_RATIONALE.md`.
-- Compared publicly documented adjacent capabilities from Greenlight, Lithic, and BLIK/Adyen.
+- Compared publicly documented adjacent capabilities from Greenlight, Lithic, Marqeta, BLIK/Adyen, and Fiserv merchant services.
 - The review does not claim that PinWay invented spending controls, category restrictions, shared family money management, contactless payments, or numeric-code POS payments.
 - The proposed differentiator is the combination of one sender-controlled shared allocation with multiple recipient credential types, including a numeric redemption path through participating merchant infrastructure.
 - This combination is a hypothesis, not a proven moat. Public-product review is not exhaustive, and no patentability or freedom-to-operate conclusion is made.
 - The buyer-rationale document explicitly addresses the build-versus-buy objection and identifies the evidence needed to strengthen an acquisition case.
+- Added links to the competitive review, integration architecture, and acquisition status in the acquisition-readiness branch README.
 
 ## Outstanding before buyer outreach
 
