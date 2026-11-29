@@ -32,6 +32,7 @@ export default function PinWaySimulation() {
   const [state, setState] = useState(() => createDemoState());
   const [form, setForm] = useState({
     credentialId: "CRED-DEMO-001",
+    credentialValue: "4826195074026318",
     amount: "25",
     merchant: "Harbor Market",
     category: "groceries",
@@ -40,6 +41,13 @@ export default function PinWaySimulation() {
   const [lastResult, setLastResult] = useState(null);
 
   const { allocation, credentials, transactions } = state;
+  const selectedCredential = credentials.find((item) => item.id === form.credentialId);
+  const allocationExpired = new Date(allocation.expiresAt).getTime() <= Date.now();
+  const allocationStatus = allocation.status === "closed"
+    ? "CLOSED"
+    : allocation.status === "frozen"
+      ? "FROZEN"
+      : allocationExpired ? "EXPIRED" : "ACTIVE";
   const spentPercent = useMemo(() => {
     if (!allocation.initialBalance) return 0;
     return Math.min(100, (allocation.dailySpent / allocation.dailyLimit) * 100);
@@ -68,6 +76,7 @@ export default function PinWaySimulation() {
     setLastResult(null);
     setForm({
       credentialId: "CRED-DEMO-001",
+      credentialValue: "4826195074026318",
       amount: "25",
       merchant: "Harbor Market",
       category: "groceries",
@@ -149,7 +158,7 @@ export default function PinWaySimulation() {
               <button className="pw-btn" onClick={reset}>Reset simulation</button>
             </div>
             <p className="pw-inline-note">
-              Allocation status: <strong>{allocation.status.toUpperCase()}</strong>.
+              Allocation status: <strong>{allocationStatus}</strong>.
               Advancing the demo day resets only the daily counter; it does not restore the shared balance.
             </p>
 
@@ -203,6 +212,26 @@ export default function PinWaySimulation() {
                   ))}
                 </select>
               </div>
+              {selectedCredential?.type === "numeric" && (
+                <div className="pw-field">
+                  <label htmlFor="pw-code">16-digit PinWay code · simulated POS keypad</label>
+                  <input
+                    id="pw-code"
+                    type="text"
+                    inputMode="numeric"
+                    autoComplete="off"
+                    maxLength={16}
+                    value={form.credentialValue}
+                    onChange={(e) => setForm({
+                      ...form,
+                      credentialValue: e.target.value.replace(/\D/g, "").slice(0, 16),
+                    })}
+                  />
+                  <span className="pw-muted" style={{ fontSize: 10 }}>
+                    Demo credential only. No real merchant terminal is connected.
+                  </span>
+                </div>
+              )}
               <div className="pw-fieldgrid">
                 <div className="pw-field">
                   <label htmlFor="pw-amount">Purchase amount (USD)</label>
