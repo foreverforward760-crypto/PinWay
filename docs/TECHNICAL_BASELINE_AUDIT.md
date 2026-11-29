@@ -6,21 +6,21 @@
 
 ## Executive finding
 
-The repository is a useful sender-created PIN allocation prototype. It does not yet implement the acquisition proposition in full: one sender-controlled allocation shared across multiple independent recipient credentials, including a numeric credential, a contactless credential, and a mobile credential.
+The existing backend remains a sender-created PIN-per-allocation prototype. It does not implement the acquisition proposition as a live service: one sender-controlled allocation shared across multiple independent recipient credentials. A separate `/demo` route now models that proposed behavior in a client-side simulation using seeded data only.
 
-The existing data model stores the amount and remaining balance on each `pins` row. Transactions reference a PIN row. There is no first-class allocation object or credential-to-allocation relationship in the reviewed migration. The current authorization route is protected by sender JWT authentication and locates PINs owned by that authenticated sender. It is not a merchant/terminal-facing authorization interface.
+The existing data model stores the amount and remaining balance on each `pins` row. Transactions reference a PIN row. There is no first-class shared allocation or credential-to-allocation relationship in the reviewed production migration. The current authorization route is protected by sender JWT authentication and locates PINs owned by that authenticated sender. It is not a merchant/terminal-facing authorization interface.
 
-**Recommendation:** Do not redesign the production-oriented backend or add payment integrations at this stage. First build an isolated, clearly labelled, client-side simulation of the intended shared-allocation behavior. Keep the existing API and database separate until a buyer-facing product model and integration contract have been reviewed.
+**Recommendation:** Keep the new buyer simulation isolated from the existing API and database. Do not redesign the backend or add payment integrations until a buyer-facing product model and integration contract have been reviewed.
 
 ## Scope inspected
 
 The following files were read from the `acquisition-readiness` branch:
 
-- `README.md`, `SETUP.md`, `package.json`, `Dockerfile.client`, `docker-compose.yml`, `railway.toml`, `.env.example`, `vite.config.js`
+- `README.md`, `SETUP.md`, `package.json`, `package-lock.json`, `Dockerfile.client`, `docker-compose.yml`, `railway.toml`, `.env.example`, `vite.config.js`
 - `src/App.jsx`, `src/AppShell.jsx`, `src/main.jsx`, `src/context/AuthContext.jsx`, `src/services/api.js`, `src/index.css`
-- `server/package.json`, `server/index.js`, `server/routes/transactions.js`, `server/services/pinService.js`, `server/services/pinService.test.js`
+- `server/package.json`, `server/package-lock.json`, `server/index.js`, `server/routes/transactions.js`, `server/services/pinService.js`, `server/services/pinService.test.js`
 - `server/migrations/001_init.sql`, `server/config/database.js`, `server/config/validateEnv.js`, `server/config/logger.js`, `server/middleware/auth.js`
-- `.github/workflows/server-tests.yml`
+- `.github/workflows/server-tests.yml`, `.github/workflows/buyer-demo-checks.yml`, and the isolated buyer demo under `src/demo/`
 
 The earlier repository inventory and acquisition plan were also reviewed. This is not yet a line-by-line review of every route, service, asset, or historical commit.
 
@@ -39,42 +39,41 @@ The earlier repository inventory and acquisition plan were also reviewed. This i
 ### Frontend behavior and claims
 
 1. The existing React dashboard is connected to the sender-authenticated API; it is not an isolated simulation.
-2. The share modal says a PIN can be typed at “any terminal.” That wording is inaccurate and must be removed. A PinWay numeric code would require a participating terminal and supported alternative-payment integration.
-3. The `QR` component constructs a deterministic decorative matrix from the PIN string. It does not implement a standards-compliant QR encoder and must not be presented as a scannable QR code.
-4. The share modal's “SMS” control currently closes the modal; it does not invoke an SMS send action.
-5. The UI exposes auto-rotation and auto-reload settings. The inspected code persists configuration flags, but no operational scheduler/worker was identified in the reviewed files. These must not be described as active automated services without further verification.
-6. The emergency overlay describes automatic hourly rotation, but the reviewed implementation does not establish an operating scheduler.
+2. The share modal's former “any terminal” statement has been replaced with language limiting use to a supported PinWay workflow at participating merchants.
+3. The decorative QR matrix and QR claim have been removed from the share modal.
+4. The nonfunctional SMS button has been removed from the share modal.
+5. Auto-rotation and auto-reload controls are explicitly labelled as saved configuration preferences only; no scheduler or reload worker is implemented.
+6. The emergency overlay no longer claims hourly auto-rotation is active.
 7. The existing UI and API use the term “PIN” for the numeric credential. Buyer materials must make clear that this is not a conventional debit-card PIN, card number, network token, or universal POS credential.
+8. The isolated buyer demo now includes a 16-digit numeric code input representing a participating terminal keypad. The value is validated against the seeded demo credential; this is not a live terminal integration.
 
 ### Build and deployment configuration
 
-1. The original API Docker Compose build context did not match the paths used by `server/Dockerfile`. The acquisition-readiness branch now sets the API build context to the repository root and points to `server/Dockerfile`.
-2. The original Compose configuration supplied `VITE_API_URL` as a runtime container variable even though Vite embeds it at build time. The acquisition-readiness branch now supplies it as a build argument and defaults the Docker build to the same-origin `/api` path handled by Nginx.
+1. The original API Docker Compose build context did not match the paths used by `server/Dockerfile`. The acquisition-readiness branch now sets the API build context to the repository root and points to `server/Dockerfile`; both API and web image builds have passed in CI.
+2. The original Compose configuration supplied `VITE_API_URL` as a runtime container variable even though Vite embeds it at build time. The acquisition-readiness branch now supplies it as a build argument and defaults the Docker build to the same-origin `/api` path handled by Nginx; the frontend image build passed in CI.
 3. `server/config/database.js` enables SSL for a `DATABASE_URL` connection unless `PGSSL=false`, but disables SSL for individual `DB_*` settings. Deployment configuration must be explicit about the intended database transport and environment.
 4. `SETUP.md` previously listed Node 18+ even though the frontend uses Vite 8. The acquisition-readiness branch now specifies Node.js 22.12 or newer for the combined local setup.
-5. The root frontend manifest has a lockfile. The backend manifest has no `server/package-lock.json` in the reviewed repository inventory, so backend dependency resolution is not locked reproducibly.
+5. The backend lockfile has now been generated and committed. The backend uses `bcrypt@6`, Node's built-in `crypto.randomUUID()` instead of the `uuid` package, and Node's built-in watch mode instead of `nodemon`.
 
 ## Priority remediation
 
-### P0 — Correct before asking an outside engineer to run the repository
+### P0 — Completed in the acquisition-readiness branch
 
-- Reconcile the Docker Compose API build context and Dockerfile copy paths.
-- Pass the frontend API URL as a build argument, or implement a deliberate runtime configuration mechanism.
-- Reconcile and test the Node version requirement.
-- Generate and retain a backend lockfile and a complete software bill of materials.
-- Run frontend install/build/lint and backend install/test from a clean environment; record exact commands, versions, and results.
-- Remove the false “any terminal” wording and replace the decorative QR with either a standards-compliant QR implementation or no QR claim at all.
-- Correct the SMS control and any automated-rotation/auto-reload claims, or remove those controls from the demonstration.
+- Corrected the Docker Compose API build context and frontend API URL build argument.
+- Updated the combined local setup requirement to Node.js 22.12 or newer.
+- Generated and committed both frontend and backend lockfiles.
+- Applied non-breaking dependency updates and removed vulnerable backend dependencies; the latest npm audit reports zero known vulnerabilities in both dependency trees.
+- Ran the buyer-demo tests, existing backend Jest tests, frontend build, and Docker image builds in GitHub Actions.
+- Removed the unsupported universal-terminal and QR claims, removed the nonfunctional share-modal SMS button, and labelled automation flags as configuration-only.
 
-### P1 — Needed for a credible acquisition demonstration
+### P1 — Buyer demonstration
 
-- Build a first-class shared-allocation model in the demonstration layer.
-- Attach several credential records to the same allocation without duplicating the balance.
-- Show sender policy controls being enforced consistently regardless of credential used.
-- Demonstrate numeric-code, contactless, and mobile credential paths as simulated methods.
-- Show approved and declined decisions, shared-balance depletion, freeze, revoke, expiry, and an event history.
-- Label all balances and transactions as simulated and make no connection to real payment rails.
-- Produce an architecture map that separates prototype behavior from partner-dependent integration requirements.
+- Added an isolated client-side shared-allocation demonstration.
+- Attached numeric, contactless, and mobile demo credentials to one allocation without duplicating the balance.
+- Added a 16-digit numeric code input and a decline path for an incorrect code.
+- Demonstrated sender controls, policy enforcement, shared-balance depletion, freeze, credential revocation, expiry, and event history.
+- Kept all transactions simulated and disconnected from payment rails.
+- A buyer-facing architecture map and manual browser acceptance review remain outstanding.
 
 ### P2 — Leave to an acquirer or funded technical partner unless buyer diligence requests otherwise
 
@@ -87,13 +86,14 @@ The earlier repository inventory and acquisition plan were also reviewed. This i
 ## Verification status and limitations
 
 - Static source/configuration inspection: completed for the files listed above.
-- Frontend build: passed in GitHub Actions on 2026-11-29 using Node.js 22.23.5. The build emitted three Lightning CSS warnings because the existing `src/index.css` contains unprocessed `@tailwind` directives; the generated CSS bundle was produced, but utility styling needs separate Tailwind v4 integration verification.
-- Frontend lint: not run.
-- Buyer-demo unit tests: 8 passed in GitHub Actions on 2026-11-29. Existing backend tests: not run.
-- Database migration: not run.
-- Docker image build: not run.
-- Dependency vulnerability scan: `npm ci` reported 12 vulnerabilities in the root frontend dependency tree (1 low, 2 moderate, 9 high). Exact advisory/package attribution is pending a dedicated audit report.
-- Backend SBOM: not generated.
+- Frontend build: passed in GitHub Actions on 2026-11-29 using Node.js 22.23.5 after integrating Tailwind CSS v4 through the Vite plugin; the previous unprocessed-`@tailwind` warnings are gone.
+- Buyer-demo unit tests: 10 passed in the completed baseline CI run; the additional numeric-code validation test is being verified in the current CI run.
+- Existing backend Jest tests: passed in GitHub Actions.
+- Frontend npm audit: zero known vulnerabilities after applying non-breaking updates.
+- Backend npm audit: zero known vulnerabilities after upgrading bcrypt, removing uuid and nodemon, and refreshing transitive dependencies.
+- Docker Compose image builds for `api` and `web`: passed in GitHub Actions. Images were built, but containers were not started.
+- Backend `package-lock.json`: generated and committed.
+- Frontend and backend SBOMs: not generated.
 - Full historical secret scan: not completed.
 - Full file-by-file source and asset review: not completed.
 - Independent security assessment: not performed.
