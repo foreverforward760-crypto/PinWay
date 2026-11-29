@@ -10,6 +10,7 @@ on:
     paths:
       - "src/demo/**"
       - "src/main.jsx"
+      - "src/App.jsx"
       - "package.json"
       - "package-lock.json"
       - "server/**"
