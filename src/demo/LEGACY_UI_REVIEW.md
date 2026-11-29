@@ -1,0 +1,1 @@
+The legacy sender dashboard was corrected during acquisition preparation: the unsupported universal-terminal claim and decorative QR were removed, the inert share-modal SMS action was removed, and auto-rotation/auto-reload options are labelled as saved settings only because no background scheduler or reload worker is implemented.
