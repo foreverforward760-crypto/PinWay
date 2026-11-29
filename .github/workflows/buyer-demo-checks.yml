@@ -1,0 +1,35 @@
+name: PinWay Buyer Demo Checks
+
+on:
+  push:
+    branches: [acquisition-readiness]
+    paths:
+      - "src/demo/**"
+      - "src/main.jsx"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/buyer-demo-checks.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "src/demo/**"
+      - "src/main.jsx"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/buyer-demo-checks.yml"
+
+jobs:
+  buyer-demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - name: Install frontend dependencies
+        run: npm ci
+      - name: Test shared-allocation authorization rules
+        run: node --test src/demo/simulationEngine.test.js
+      - name: Build frontend
+        run: npm run build
