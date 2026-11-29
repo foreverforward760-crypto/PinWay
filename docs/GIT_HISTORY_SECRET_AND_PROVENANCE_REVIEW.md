@@ -10,7 +10,7 @@
 - The repository history returned 16 commits, from the initial repository commit on 2026-03-23 through the 2026-11-26 technical/documentation corrections.
 - A targeted pattern scan of the available commit diffs found no matches for the credential formats checked (AWS access keys, GitHub token formats, private-key PEM headers, Stripe live secret keys, SendGrid key formats, and Twilio Account SID-like strings).
 - This is **not** a complete secret scan and does not prove that no secret was ever committed. The scan is limited to selected patterns in commit patches; it does not replace GitHub Secret Scanning, a full local history scan, or provider-side credential checks.
-- The repository's initial commit is attributed to **“Luminark Demo” / demo@luminark.ai**, not to the current repository owner identity. The first backend commit is attributed to **Rick Stanfield / info.rstanfield@gmail.com** and contains a **Co-Authored-By: Claude Sonnet 4.6** trailer.
+- The repository's initial commit is attributed to **“Luminark Demo” / demo@luminark.ai**. The owner has clarified that this identity was **automatically assigned by the development environment**. It should therefore be treated as an environment-generated Git author label, not as evidence by itself of a separate person or organization contributing the work. The first backend commit is attributed to **Rick Stanfield / info.rstanfield@gmail.com** and contains a **Co-Authored-By: Claude Sonnet 4.6** trailer.
 - Later commits are attributed to Rick Stanfield using rick@maat.dev, and to the GitHub owner identity foreverforward760-crypto / foreverforward760@gmail.com.
 - These commit records do not decide who originated the PinWay product concept or who owns copyright. They do create a provenance and chain-of-title question that must be documented before a buyer is asked to acquire exclusive rights.
 - The frontend has a lockfile covering 186 package entries with declared license metadata. The backend has no `server/package-lock.json` in the current tree, so its exact resolved dependency tree and transitive license inventory are not reproducible from this repository snapshot.
@@ -27,8 +27,8 @@
 
 ### Required owner confirmation and evidence
 
-1. Confirm what the “Luminark Demo” account represents, who controlled it, and why it created the initial repository commit.
-2. Confirm that the email identities shown in the history all belong to or were authorized by the project owner, and explain any account handoffs.
+1. Record the owner’s clarification that `Luminark Demo <demo@luminark.ai>` was automatically assigned by the development environment. If available, preserve the name/version of that environment or account record showing the automatic attribution.
+2. Confirm that the email identities shown in the history all belong to or were authorized by the project owner, and explain any account handoffs. The automatic Git author label alone does not establish who controlled the development environment or GitHub repository.
 3. Preserve relevant AI-assisted development records (prompts, outputs, work logs, and source-control history) where available. The Claude co-author trailer is useful evidence of AI-assisted implementation, but it is not a complete record of which code was AI-generated or which product decisions were human-directed.
 4. Identify any human collaborators, contractors, designers, or developers who contributed protectable material, and locate written assignments or permissions where applicable.
 5. Inventory the origin and license of the initial Vite/React starter files, logo/favicon, icon artwork, hero image, and any other non-original assets.
@@ -72,7 +72,7 @@ GitHub documents that its Secret Scanning feature can scan Git history across br
 ### Immediate
 1. Owner checks GitHub Security → Secret scanning alerts and push protection settings.
 2. Owner confirms no real credentials were ever used in the example environment file or deployed configuration. If any credential was used and may have entered Git, rotate it at the provider.
-3. Owner clarifies the Luminark Demo account and confirms the authorship/authorization of each historical identity.
+3. Owner’s clarification that the Luminark Demo Git identity was automatically assigned has been recorded. Confirm the authorship/authorization of each remaining historical identity and, if available, preserve evidence identifying the development environment that supplied the automatic label.
 4. Preserve original commit history as evidence.
 
 ### Before buyer diligence
