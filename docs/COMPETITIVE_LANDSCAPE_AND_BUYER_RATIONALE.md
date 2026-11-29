@@ -25,6 +25,7 @@ The combination is a product hypothesis, not a demonstrated moat. Public product
 |---|---|---|---|
 | Greenlight | Family debit accounts; parent-managed category/store spending controls; account/card freeze; real-time notifications; money transfers to children and family users. | Sender oversight, restricted spending, shared family money-management context, card controls. | Its public consumer product description does not establish a single allocation accessible by the same recipient through a PinWay-style numeric credential plus ring/fob and mobile credentials. |
 | Lithic | Programmable card issuing; authorization rules by merchant category, country, amount and velocity; real-time authorization decisioning; Apple Pay/Google Pay tokenization. | Policy-controlled spending, real-time authorization, wallet credentials, issuer infrastructure. | Its public documentation does not establish PinWay's proposed unregistered-recipient numeric redemption flow or exact shared-allocation/multi-credential product model. Lithic could also be an infrastructure partner or build alternative. |
+| Marqeta | Physical, virtual, and tokenized card credentials; real-time authorization; dynamic spend controls; just-in-time funding; accounts and money movement. | Multiple credential formats, policy-controlled spend, real-time authorization, funding and payment lifecycle infrastructure. | Public materials describe multiple card credential types and card programs, but do not establish PinWay's proposed single sender-created allocation shared across multiple recipient access methods, including a separate numeric redemption path for recipients without a card/account. Marqeta is a particularly strong build alternative and possible infrastructure partner. |
 | BLIK / Adyen POS | Six-digit code-based payment at supported terminals; user generates code through a participating bank app and confirms the transaction in the banking app; supported in defined markets. | Numeric entry at a participating POS; alternative to presenting a conventional physical card. | BLIK is a bank-linked payment scheme with issuer-app authentication and country-specific acceptance. It is not the same as a sender-issued 16-digit PinWay credential tied to a sender-defined allocation and multiple credential types. |
 | General-purpose card issuing / processing platforms | Existing card and wallet infrastructure can support merchant acceptance, authorization, controls, and settlement workflows. | They can implement many of the underlying capabilities PinWay would need. | They do not automatically prove the commercial value or novelty of PinWay's exact user experience. A buyer may decide to build internally instead. |
 
@@ -33,6 +34,9 @@ The combination is a product hypothesis, not a demonstrated moat. Public product
 - Greenlight, Spend Controls: https://help.greenlight.com/hc/en-us/articles/4403845741851-What-are-Spend-Controls-and-how-do-they-work
 - Greenlight, spending restrictions: https://help.greenlight.com/hc/en-us/articles/235833027-What-restrictions-can-I-put-on-spending
 - Lithic, Digital Banking and Transaction Controls: https://docs.lithic.com/docs/digital-banking
+- Marqeta, platform overview: https://www.marqeta.com/platform/overview
+- Marqeta, card issuing and processing: https://www.marqeta.com/platform/card-issuing
+- Fiserv, merchant services: https://merchants.fiserv.com/en-us/
 - Adyen, supported POS payment methods: https://docs.adyen.com/point-of-sale/what-we-support/payment-methods/
 - Adyen, digit-based POS payment flows: https://docs.adyen.com/point-of-sale/alternative-payment-methods/otc-digit-based-payments/
 
@@ -113,8 +117,9 @@ Prefer:
 
 | Buyer category | Why evaluate PinWay | Likely objection |
 |---|---|---|
-| Payment processors / acquirers | Could evaluate a new supported merchant checkout or terminal workflow using existing merchant relationships. | Terminal deployment, merchant training, certification, and acceptance changes may be costly. |
-| Issuing / programmable-card platforms | Could evaluate the allocation and credential policy layer alongside existing issuing, authorization, and wallet capabilities. | Much of the spending-control logic may be buildable internally. |
+| Payment processors / acquirers (e.g., Fiserv, Adyen) | Could evaluate a supported numeric checkout or terminal workflow using existing merchant and POS relationships. Fiserv publicly describes omnichannel acceptance, POS devices, EMV/NFC, and payment processing. | Terminal deployment, merchant training, certification, and acceptance changes may be costly. These companies may prefer an internal build or partner arrangement. |
+| Issuing / programmable-card platforms (e.g., Marqeta, Lithic) | Could evaluate the allocation and credential policy layer alongside existing issuing, authorization, wallet, and funding capabilities. | These platforms already provide substantial adjacent capabilities and may be able to reproduce much of the concept internally. |
+| Family / employee benefits / assistance platforms (e.g., Greenlight as an adjacent consumer product) | Could evaluate a recipient-access model beyond conventional family debit cards for specific assistance or supervised-spending use cases. | Greenlight already has strong family spend controls and an established card program; the incremental numeric/multi-credential value must be demonstrated. |
 | Money movement / disbursement providers | Could evaluate a controlled way to deliver restricted spending access to recipients, workers, or beneficiaries. | Existing payout cards, account-to-account transfers, and payment links may solve the same use case more simply. |
 | Family / employee benefits / assistance platforms | Could evaluate flexible sender-funded assistance with recipient-specific access and restrictions. | Need evidence that recipients and sponsors prefer this over existing prepaid or virtual-card programs. |
 
