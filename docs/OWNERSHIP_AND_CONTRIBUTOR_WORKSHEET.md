@@ -6,6 +6,8 @@ Do not publish completed personal addresses, identification numbers, signatures,
 
 ## 1. Project and concept origin
 
+**Owner's explicit clarification (2026-11-28):** The complete PinWay concept is the owner's original idea. The development environment supplied the development materials and implementation context; it did not originate the product concept. The owner identifies the demo images as the only materials in the demo that were not supplied/created by him. This is an owner statement to preserve for diligence; dated concept records should still be collected where available.
+
 | Question | Owner's response | Evidence to preserve |
 |---|---|---|
 | When did you first conceive the PinWay product concept? | [To be completed by owner] | Dated notes, sketches, messages, early documents |
@@ -23,7 +25,7 @@ The public Git history currently records the following identity variations:
 - June 2026 commits: `Rick Stanfield <rick@maat.dev>`.
 - November 2026 commits: `foreverforward760-crypto <foreverforward760@gmail.com>`.
 
-Owner clarification: `Luminark Demo <demo@luminark.ai>` was an automatically assigned Git author identity supplied by the development environment. This is an explanation of the commit label, not proof of who controlled the environment or who created each initial file.
+Owner clarification: `Luminark Demo <demo@luminark.ai>` was an automatically assigned Git author identity supplied by the development environment. This is an explanation of the commit label, not proof of who controlled the environment or who created each initial file. The owner further clarifies that the entire PinWay concept originated with him; the development environment was used to produce the development materials and implementation, not to originate the concept.
 
 Owner confirmations:
 
@@ -37,10 +39,10 @@ Please document any remaining details and preserve available supporting records:
 |---|---|
 | Which development environment automatically supplied the Luminark Demo identity, if known? | [To be completed if known] |
 | Who controlled the development environment and GitHub repository at the time of the initial commit? | [To be documented if relevant records are available] |
-| Who created the initial React/Vite starter repository and its initial assets? | Owner states that all repository assets/materials in question came from the development environment; exact upstream authorship and license terms remain to be verified. |
+| Who created the initial React/Vite starter repository and its initial assets? | Owner states that the project materials came from the development environment. The demo images are the only demo materials he identifies as not his own. Exact upstream authorship and license terms for those images remain to be verified. |
 | Have you always controlled the GitHub repository, or were there account transfers? | [To be documented] |
 | Are there access logs or account records that corroborate the reported write-access history? | [To be preserved if available] |
-| Did any person outside the authorized Claude workflow contribute original designs, images, text, or other materials? | Owner states that the assets/materials under review came from the development environment. This does not independently identify their upstream creators or establish license rights. |
+| Did any person outside the authorized Claude workflow contribute original designs, images, text, or other materials? | Owner states that the demo images are the only demo materials not originating with him; they were supplied through/with the development environment. Their upstream creators and license rights remain to be verified. |
 
 ## 3. AI-assisted development record
 
@@ -72,25 +74,25 @@ List every person or organization that contributed any potentially protectable m
 
 Include contractors, developers, designers, consultants, collaborators, and anyone who supplied original images, logos, illustrations, documentation, or code.
 
-## 5. Development-environment assets and software
+## 5. Development-environment materials and demo images
 
-**Owner clarification:** The owner states that all assets/materials under review—including images, icons, and starter files—came from the development environment. They were not separately commissioned or independently sourced by the owner for PinWay.
+**Owner clarification (2026-11-28):** The complete PinWay concept is the owner's original idea. The development environment was used to produce the project materials and implementation. The owner identifies the demo images as the only demo materials that did not originate with him. The environment's contribution to implementation does not change the stated origin of the concept.
 
-This establishes the owner's account of where the materials were obtained, but it does not by itself establish the original creator, whether an asset is a template/starter component, whether the development environment had authority to sublicense it, or whether the asset can be transferred as part of an exclusive acquisition. Those details remain unverified unless supported by the environment's documentation, asset metadata, source repository, or license terms.
+For acquisition diligence, keep three questions separate:
+1. **Concept origin:** Owner states that the full PinWay concept is his original work.
+2. **Implementation provenance:** The repository's code, starter structure, and other development materials were produced through the development environment and AI-assisted workflow. Preserve prompts, outputs, environment terms, and commit history where available. Do not automatically describe every generated line as owner-authored human expression.
+3. **Demo image rights:** The demo images are not claimed as owner-created. Identify each image, its source, creator, license, and whether the rights are transferable. Replace or exclude any image whose rights cannot be documented.
 
-Known files to include in the verification inventory:
+Known files requiring asset review:
 
-| Asset/file | Owner-reported source | Upstream creator/license status | Acquisition treatment |
-|---|---|---|---|
-| `src/assets/hero.png` | Development environment | Not independently verified | Retain provenance as unverified; check environment terms and asset metadata before representing as exclusive |
-| `public/favicon.svg` | Development environment | Not independently verified | Retain provenance as unverified; check environment terms and asset metadata before representing as exclusive |
-| `public/icons.svg` | Development environment | Not independently verified | Retain provenance as unverified; check environment terms and asset metadata before representing as exclusive |
-| `src/assets/react.svg` | Development environment / apparent React starter material | Exact upstream source and applicable license not independently verified | Verify starter source and license |
-| `src/assets/vite.svg` | Development environment / apparent Vite starter material | Exact upstream source and applicable license not independently verified | Verify starter source and license |
+| Asset/file | Current understanding | Rights/provenance action |
+|---|---|---|
+| Demo image(s), including `src/assets/hero.png` if it is one of the displayed images | Owner says demo images are the only demo materials not originating with him; supplied through/with the development environment | Identify exact source, creator, license, and transfer rights; replace or exclude if unclear |
+| `public/favicon.svg`, `public/icons.svg` | Development-environment project materials; owner does not identify these as externally sourced demo images | Confirm whether environment-generated, starter, or third-party; check applicable terms |
+| `src/assets/react.svg`, `src/assets/vite.svg` | Development-environment project materials / apparent framework starter assets | Verify exact starter source and license; remove if unused |
+| Other code, UI, documentation, and project structure | Produced through the development environment and AI-assisted implementation workflow around the owner's concept | Preserve development records and applicable tool terms; distinguish AI-generated implementation from owner-directed product requirements and decisions |
 
-Do not describe these assets as owner-created or exclusively owned based solely on their presence in the repository. If their terms are unclear, a buyer can exclude them, replace them, or require documented rights before closing.
-
-Also preserve the software bill of materials and the license notices for all direct and transitive dependencies.
+Do not claim exclusive rights in demo images without documentary support. A buyer can exclude them from the transferred asset package or require replacement before closing. Also preserve the software bill of materials and license notices for all direct and transitive dependencies.
 
 ## 6. Other rights and accounts
 
