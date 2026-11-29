@@ -1,0 +1,1 @@
+The buyer demonstration's shared-balance test now respects the configured per-transaction limit: two approved transactions exhaust the $80 daily allowance, then a new demo day isolates the remaining-balance decline.
