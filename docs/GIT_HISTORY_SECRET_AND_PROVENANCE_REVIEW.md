@@ -11,8 +11,9 @@
 - A targeted pattern scan of the available commit diffs found no matches for the credential formats checked (AWS access keys, GitHub token formats, private-key PEM headers, Stripe live secret keys, SendGrid key formats, and Twilio Account SID-like strings).
 - This is **not** a complete secret scan and does not prove that no secret was ever committed. The scan is limited to selected patterns in commit patches; it does not replace GitHub Secret Scanning, a full local history scan, or provider-side credential checks.
 - The repository's initial commit is attributed to **“Luminark Demo” / demo@luminark.ai**. The owner has clarified that this identity was **automatically assigned by the development environment**. It should therefore be treated as an environment-generated Git author label, not as evidence by itself of a separate person or organization contributing the work. The first backend commit is attributed to **Rick Stanfield / info.rstanfield@gmail.com** and contains a **Co-Authored-By: Claude Sonnet 4.6** trailer.
-- Later commits are attributed to Rick Stanfield using rick@maat.dev, and to the GitHub owner identity foreverforward760-crypto / foreverforward760@gmail.com.
-- These commit records do not decide who originated the PinWay product concept or who owns copyright. They do create a provenance and chain-of-title question that must be documented before a buyer is asked to acquire exclusive rights.
+- Later commits are attributed to Rick Stanfield using rick@maat.dev, and to the GitHub owner identity foreverforward760-crypto / foreverforward760@gmail.com. The owner confirms that all three personal email identities in the commit history belong to him.
+- The owner reports that Claude was the only non-owner authorized to have write access to the PinWay work/repository; no other person or organization was authorized for write access. The recorded Claude co-author trailer is consistent with AI-assisted work, but repository access logs and exported development records have not been independently examined to verify the access history or map each change to its authoring process.
+- These confirmations materially clarify the recorded identity and access history. They do not, by themselves, establish legal ownership of every code or asset component, determine copyrightability of AI-generated material, or resolve third-party asset licenses. Those matters still require evidence and, for a transaction, legal review.
 - The frontend has a lockfile covering 186 package entries with declared license metadata. The backend has no `server/package-lock.json` in the current tree, so its exact resolved dependency tree and transitive license inventory are not reproducible from this repository snapshot.
 - The current `.gitignore` was strengthened on the acquisition-readiness branch to ignore common environment files and local secret/artifact paths. This only reduces future accidental additions; it does not remove anything from Git history.
 
@@ -28,9 +29,9 @@
 ### Required owner confirmation and evidence
 
 1. Record the owner’s clarification that `Luminark Demo <demo@luminark.ai>` was automatically assigned by the development environment. If available, preserve the name/version of that environment or account record showing the automatic attribution.
-2. Confirm that the email identities shown in the history all belong to or were authorized by the project owner, and explain any account handoffs. The automatic Git author label alone does not establish who controlled the development environment or GitHub repository.
+2. Owner confirms that `info.rstanfield@gmail.com`, `rick@maat.dev`, and `foreverforward760@gmail.com` are all his identities. He reports that Claude was the only non-owner authorized for write access; no other person or organization was authorized for write access. Preserve account/access records where available; this remains an owner-provided statement rather than an independently audited access log.
 3. Preserve relevant AI-assisted development records (prompts, outputs, work logs, and source-control history) where available. The Claude co-author trailer is useful evidence of AI-assisted implementation, but it is not a complete record of which code was AI-generated or which product decisions were human-directed.
-4. Identify any human collaborators, contractors, designers, or developers who contributed protectable material, and locate written assignments or permissions where applicable.
+4. Confirm whether any human contractors, designers, or other contributors supplied assets or material outside the repository write-access arrangement, and locate written assignments or permissions where applicable.
 5. Inventory the origin and license of the initial Vite/React starter files, logo/favicon, icon artwork, hero image, and any other non-original assets.
 
 Do not rewrite, delete, or squash the public Git history merely to make author metadata look cleaner. If a real secret is found, rotate/revoke it first; then decide with counsel whether history rewriting is appropriate.
@@ -72,7 +73,7 @@ GitHub documents that its Secret Scanning feature can scan Git history across br
 ### Immediate
 1. Owner checks GitHub Security → Secret scanning alerts and push protection settings.
 2. Owner confirms no real credentials were ever used in the example environment file or deployed configuration. If any credential was used and may have entered Git, rotate it at the provider.
-3. Owner’s clarification that the Luminark Demo Git identity was automatically assigned has been recorded. Confirm the authorship/authorization of each remaining historical identity and, if available, preserve evidence identifying the development environment that supplied the automatic label.
+3. Owner’s clarifications are recorded: the Luminark Demo Git identity was automatically assigned; all three personal email identities in the history belong to the owner; and Claude was the only non-owner authorized for write access. Preserve available records of the development environment, repository access, and AI-assisted work.
 4. Preserve original commit history as evidence.
 
 ### Before buyer diligence
