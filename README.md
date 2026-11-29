@@ -2,7 +2,7 @@
 
 **Status: prototype / development project. Not a production payment service.**
 
-PinWay explores a sender-controlled, PIN-based disbursement workflow. The repository contains a React frontend and an Express/PostgreSQL backend with account authentication, PIN generation and hashing, contact management, transaction-rule checks, and transaction records.
+PinWay explores sender-controlled payment allocations that can be accessed through multiple recipient credential types, including a numeric code, a contactless credential, and a mobile credential. The interactive `/demo` route models the proposed shared-allocation flow with simulated data. The existing Express/PostgreSQL API remains a PIN-per-allocation prototype and does not yet implement the complete multi-credential shared-allocation model.
 
 ## What the code currently contains
 
@@ -37,6 +37,12 @@ Ownership, AI-assisted contributions, third-party components, licensing, and any
 ## Local development
 
 Review the environment variables in `.env.example` and the setup instructions in [SETUP.md](./SETUP.md). Do not use real customer funds, payment credentials, or sensitive personal information in this prototype.
+
+### Interactive buyer demonstration
+
+From the repository root, run `npm ci` and then `npm run dev`. Open `http://localhost:5173/demo`. The demo bypasses authentication and the existing API; it uses seeded, in-memory sample data only.
+
+Run its authorization tests with `node --test src/demo/simulationEngine.test.js`.
 
 ## Technology
 
