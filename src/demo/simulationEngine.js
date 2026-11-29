@@ -129,3 +129,13 @@ export function advanceDemoDay(state) {
     },
   };
 }
+
+export function expireAllocation(state, now = new Date()) {
+  return {
+    ...state,
+    allocation: {
+      ...state.allocation,
+      expiresAt: new Date(now.getTime() - 1000).toISOString(),
+    },
+  };
+}
